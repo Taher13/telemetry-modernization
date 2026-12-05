@@ -1,0 +1,18 @@
+[package]
+name = "ota-status"
+description = "Rust port of OtaStatusJob: OTA events -> ota.status.v1, exactly-once."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+telemetry-common.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+rdkafka.workspace = true

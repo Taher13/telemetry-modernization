@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = ["crates/telemetry-common", "jobs/ota-status"]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+license = "Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+anyhow = "=1.0.89"
+hex = "=0.4.3"
+hmac = "=0.12.1"
+rdkafka = { version = "=0.36.2", features = ["cmake-build", "tokio"] }
+serde = { version = "=1.0.210", features = ["derive"] }
+serde_json = "=1.0.128"
+sha2 = "=0.10.8"
+tokio = { version = "=1.40.0", features = ["rt-multi-thread", "macros", "signal", "time", "sync"] }
+tracing = "=0.1.40"
+tracing-subscriber = { version = "=0.3.18", features = ["env-filter", "fmt"] }
+telemetry-common = { path = "crates/telemetry-common" }
+
+[profile.release]
+debug = 1
