@@ -19,6 +19,9 @@ spec:
     metadata:
       labels:
         {{- include "telemetry-job.labels" . | nindent 8 }}
+      annotations:
+        # Roll the pods when the ConfigMap changes (envFrom is only read at container start).
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
     spec:
       terminationGracePeriodSeconds: 30
       containers:
