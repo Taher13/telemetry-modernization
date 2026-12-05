@@ -1,0 +1,17 @@
+# build outputs
+telemetry-spark/target/
+telemetry-spark/project/target/
+telemetry-spark/project/project/
+telemetry-rs/target/
+.bsp/
+.metals/
+.idea/
+.vscode/
+# python
+.venv/
+__pycache__/
+*.pyc
+# local env + run artefacts
+.env
+reports/
+.run/
