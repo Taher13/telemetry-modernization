@@ -37,7 +37,9 @@ spec:
             - name: OUTPUT_TOPIC
               value: {{ include "telemetry-job.outputTopic" . | quote }}
             - name: GROUP_ID
-              value: {{ printf "%s-rs%s" .Values.job (ternary "" "-shadow" (eq (include "telemetry-job.isPrimary" .) "true")) | quote }}
+              # Same group in shadow and primary mode, so cutover resumes from the shadow's committed offsets
+              # instead of replaying the topic's retention into the primary topic.
+              value: {{ printf "%s-rs" .Values.job | quote }}
             - name: TRANSACTIONAL_ID
               valueFrom:
                 fieldRef:

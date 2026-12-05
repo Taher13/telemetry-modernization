@@ -17,6 +17,10 @@ shadow:
   enabled: true
 
 # Cutover: the Rust job takes over <outputTopic>. Spark must be stopped first (two writers = duplicates).
+# The Rust consumer group is the same in shadow and primary mode, so after cutover it continues from the
+# shadow's position; records Spark wrote after that position (between Spark stop and the switch) are written
+# again. Rollback: before restarting Spark, move its checkpoint offsets to the Rust group's committed offsets,
+# otherwise Spark re-emits what Rust already wrote.
 cutover:
   enabled: false
 
