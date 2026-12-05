@@ -43,7 +43,12 @@ pub struct Event {
 impl Event {
     pub fn parse(bytes: &[u8]) -> Option<Event> {
         let raw: RawEvent = serde_json::from_slice(bytes).ok()?;
-        Some(Event { vin: raw.vin.clone()?, seq: raw.seq?, event_ts: raw.event_ts?, raw })
+        Some(Event {
+            vin: raw.vin.clone()?,
+            seq: raw.seq?,
+            event_ts: raw.event_ts?,
+            raw,
+        })
     }
 
     pub fn is_type(&self, t: &str) -> bool {
@@ -64,7 +69,9 @@ mod tests {
 
     #[test]
     fn parses_and_rejects() {
-        let e = Event::parse(br#"{"vin":"V","seq":3,"event_ts":10,"type":"ota","sw_version":null}"#).unwrap();
+        let e =
+            Event::parse(br#"{"vin":"V","seq":3,"event_ts":10,"type":"ota","sw_version":null}"#)
+                .unwrap();
         assert_eq!((e.vin.as_str(), e.seq, e.event_ts), ("V", 3, 10));
         assert!(e.is_type("ota"));
         assert_eq!(e.raw.sw_version, None);

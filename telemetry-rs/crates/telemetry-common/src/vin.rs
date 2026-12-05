@@ -11,7 +11,10 @@ pub struct VinPseudonymiser {
 
 impl VinPseudonymiser {
     pub fn new(key: &str) -> Self {
-        Self { mac: Hmac::<Sha256>::new_from_slice(key.as_bytes()).expect("HMAC accepts any key length") }
+        Self {
+            mac: Hmac::<Sha256>::new_from_slice(key.as_bytes())
+                .expect("HMAC accepts any key length"),
+        }
     }
 
     pub fn vin_id(&self, vin: &str) -> String {
@@ -31,7 +34,13 @@ mod tests {
     fn matches_spark_test_vectors() {
         // Same vectors as telemetry-spark CommonSpec.
         let p = VinPseudonymiser::new("demo-only-not-a-secret-0123456789abcdef");
-        assert_eq!(p.vin_id("ZZZH4FAT1NR6JVMDH"), "aaa56c91b4020d1ce75f60644591ab8f");
-        assert_eq!(VinPseudonymiser::new("k").vin_id("ZZZ00000000000000"), "e453b5a87de7bbb8a930d54db7bfb0cb");
+        assert_eq!(
+            p.vin_id("ZZZH4FAT1NR6JVMDH"),
+            "aaa56c91b4020d1ce75f60644591ab8f"
+        );
+        assert_eq!(
+            VinPseudonymiser::new("k").vin_id("ZZZ00000000000000"),
+            "e453b5a87de7bbb8a930d54db7bfb0cb"
+        );
     }
 }

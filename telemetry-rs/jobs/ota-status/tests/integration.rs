@@ -22,18 +22,33 @@ fn bootstrap() -> String {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 #[ignore = "needs a Kafka broker (make rust-it)"]
 async fn end_to_end_exactly_once_replay() {
-    let suffix = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_millis();
+    let suffix = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap()
+        .as_millis();
     let input = format!("it.raw.{suffix}");
     let output = format!("it.ota.{suffix}");
 
-    let admin: AdminClient<DefaultClientContext> =
-        ClientConfig::new().set("bootstrap.servers", bootstrap()).create().unwrap();
-    let topics = [NewTopic::new(&input, 2, TopicReplication::Fixed(1)), NewTopic::new(&output, 2, TopicReplication::Fixed(1))];
-    for r in admin.create_topics(&topics, &AdminOptions::new()).await.unwrap() {
+    let admin: AdminClient<DefaultClientContext> = ClientConfig::new()
+        .set("bootstrap.servers", bootstrap())
+        .create()
+        .unwrap();
+    let topics = [
+        NewTopic::new(&input, 2, TopicReplication::Fixed(1)),
+        NewTopic::new(&output, 2, TopicReplication::Fixed(1)),
+    ];
+    for r in admin
+        .create_topics(&topics, &AdminOptions::new())
+        .await
+        .unwrap()
+    {
         r.unwrap();
     }
 
-    let producer: BaseProducer = ClientConfig::new().set("bootstrap.servers", bootstrap()).create().unwrap();
+    let producer: BaseProducer = ClientConfig::new()
+        .set("bootstrap.servers", bootstrap())
+        .create()
+        .unwrap();
     let lines = [
         r#"{"vin":"ZZZAAAAAAAAAAAAA1","seq":1,"event_ts":1,"ingest_ts":2,"type":"ota","campaign_id":"C","status":"downloading","sw_version":"1"}"#,
         r#"{"vin":"ZZZAAAAAAAAAAAAA1","seq":2,"event_ts":3,"ingest_ts":4,"type":"battery","soc_pct":50.0}"#,
@@ -42,7 +57,9 @@ async fn end_to_end_exactly_once_replay() {
     ];
     for l in lines {
         let vin = &l[8..25];
-        producer.send(BaseRecord::to(&input).key(vin).payload(l)).unwrap();
+        producer
+            .send(BaseRecord::to(&input).key(vin).payload(l))
+            .unwrap();
     }
     producer.flush(Duration::from_secs(10)).unwrap();
 
@@ -57,13 +74,17 @@ async fn end_to_end_exactly_once_replay() {
     })
     .unwrap();
     let mut p = OtaStatusProcessor::new(&cfg.vin_hmac_key);
-    let stats = pipeline::run(&cfg, &mut p, &Shutdown::default()).await.unwrap();
+    let stats = pipeline::run(&cfg, &mut p, &Shutdown::default())
+        .await
+        .unwrap();
     assert_eq!(stats.input_records, 4);
     assert_eq!(stats.output_records, 2);
 
     // A second run of the same group must find nothing left to do (offsets were committed in the txn).
     let mut p2 = OtaStatusProcessor::new(&cfg.vin_hmac_key);
-    let stats2 = pipeline::run(&cfg, &mut p2, &Shutdown::default()).await.unwrap();
+    let stats2 = pipeline::run(&cfg, &mut p2, &Shutdown::default())
+        .await
+        .unwrap();
     assert_eq!(stats2.input_records, 0);
 
     let consumer: BaseConsumer = ClientConfig::new()
@@ -82,5 +103,8 @@ async fn end_to_end_exactly_once_replay() {
         }
     }
     assert_eq!(seen.len(), 2, "{seen:?}");
-    assert!(seen.iter().all(|v| !v.contains("ZZZ")), "raw VIN leaked: {seen:?}");
+    assert!(
+        seen.iter().all(|v| !v.contains("ZZZ")),
+        "raw VIN leaked: {seen:?}"
+    );
 }

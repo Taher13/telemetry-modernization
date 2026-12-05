@@ -19,7 +19,10 @@ pub fn consumer(cfg: &JobConfig) -> Result<StreamConsumer> {
     ClientConfig::new()
         .set("bootstrap.servers", &cfg.bootstrap_servers)
         .set("group.id", &cfg.group_id)
-        .set("group.instance.id", format!("{}-{}", cfg.group_id, cfg.instance_id))
+        .set(
+            "group.instance.id",
+            format!("{}-{}", cfg.group_id, cfg.instance_id),
+        )
         .set("isolation.level", "read_committed")
         .set("enable.auto.commit", "false")
         .set("enable.auto.offset.store", "false")
@@ -54,14 +57,19 @@ pub struct DrainTarget {
 
 impl DrainTarget {
     pub fn snapshot(consumer: &StreamConsumer, topic: &str) -> Result<Self> {
-        let md = consumer.fetch_metadata(Some(topic), TIMEOUT).context("fetching input metadata")?;
+        let md = consumer
+            .fetch_metadata(Some(topic), TIMEOUT)
+            .context("fetching input metadata")?;
         let partitions: Vec<i32> = md
             .topics()
             .iter()
             .find(|t| t.name() == topic)
             .map(|t| t.partitions().iter().map(|p| p.id()).collect())
             .unwrap_or_default();
-        anyhow::ensure!(!partitions.is_empty(), "input topic {topic} has no partitions");
+        anyhow::ensure!(
+            !partitions.is_empty(),
+            "input topic {topic} has no partitions"
+        );
         let mut tpl = TopicPartitionList::new();
         let mut end = HashMap::new();
         for p in &partitions {
@@ -69,11 +77,22 @@ impl DrainTarget {
             end.insert(*p, high);
             tpl.add_partition(topic, *p);
         }
-        let committed = consumer.committed_offsets(tpl, TIMEOUT).context("reading committed offsets")?;
+        let committed = consumer
+            .committed_offsets(tpl, TIMEOUT)
+            .context("reading committed offsets")?;
         let reached = committed
             .elements()
             .iter()
-            .map(|e| (e.partition(), if let Offset::Offset(o) = e.offset() { o } else { 0 }))
+            .map(|e| {
+                (
+                    e.partition(),
+                    if let Offset::Offset(o) = e.offset() {
+                        o
+                    } else {
+                        0
+                    },
+                )
+            })
             .collect();
         Ok(Self { end, reached })
     }
@@ -84,6 +103,8 @@ impl DrainTarget {
     }
 
     pub fn drained(&self) -> bool {
-        self.end.iter().all(|(p, end)| self.reached.get(p).copied().unwrap_or(0) >= *end)
+        self.end
+            .iter()
+            .all(|(p, end)| self.reached.get(p).copied().unwrap_or(0) >= *end)
     }
 }

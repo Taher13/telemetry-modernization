@@ -40,9 +40,15 @@ impl JobConfig {
         default_output_topic: &str,
         get: impl Fn(&str) -> Option<String>,
     ) -> Result<Self> {
-        let var = |k: &str, default: &str| get(k).filter(|v| !v.is_empty()).unwrap_or_else(|| default.to_string());
+        let var = |k: &str, default: &str| {
+            get(k)
+                .filter(|v| !v.is_empty())
+                .unwrap_or_else(|| default.to_string())
+        };
         let num = |k: &str, default: u64| -> Result<u64> {
-            var(k, &default.to_string()).parse::<u64>().with_context(|| format!("{k} must be an integer"))
+            var(k, &default.to_string())
+                .parse::<u64>()
+                .with_context(|| format!("{k} must be an integer"))
         };
         let Some(vin_hmac_key) = get("VIN_HMAC_KEY").filter(|v| !v.is_empty()) else {
             bail!("VIN_HMAC_KEY must be set (see .env.example)");
@@ -59,7 +65,10 @@ impl JobConfig {
             instance_id,
             batch_max_records: num("BATCH_MAX_RECORDS", 500)? as usize,
             batch_max_wait: Duration::from_millis(num("BATCH_MAX_WAIT_MS", 250)?),
-            exit_when_drained: matches!(var("EXIT_WHEN_DRAINED", "0").as_str(), "1" | "true" | "yes"),
+            exit_when_drained: matches!(
+                var("EXIT_WHEN_DRAINED", "0").as_str(),
+                "1" | "true" | "yes"
+            ),
             txn_hold: Duration::from_millis(num("TXN_HOLD_MS", 0)?),
             vin_hmac_key,
         })

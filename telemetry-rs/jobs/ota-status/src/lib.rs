@@ -38,7 +38,9 @@ pub struct OtaStatusProcessor {
 
 impl OtaStatusProcessor {
     pub fn new(vin_hmac_key: &str) -> Self {
-        Self { pseudonymiser: VinPseudonymiser::new(vin_hmac_key) }
+        Self {
+            pseudonymiser: VinPseudonymiser::new(vin_hmac_key),
+        }
     }
 }
 
@@ -68,24 +70,34 @@ mod tests {
 
     fn run(lines: &[&str]) -> Vec<OutputRecord> {
         let mut p = OtaStatusProcessor::new("test-key");
-        lines.iter().filter_map(|l| Event::parse(l.as_bytes())).flat_map(|e| p.process(&e)).collect()
+        lines
+            .iter()
+            .filter_map(|l| Event::parse(l.as_bytes()))
+            .flat_map(|e| p.process(&e))
+            .collect()
     }
 
     #[test]
     fn emits_ota_events_with_spark_field_order() {
-        let out = run(&[r#"{"vin":"ZZZH4FAT1NR6JVMDH","seq":1,"event_ts":10,"ingest_ts":11,"type":"ota","campaign_id":"C","status":"success","sw_version":"1.0"}"#]);
+        let out = run(&[
+            r#"{"vin":"ZZZH4FAT1NR6JVMDH","seq":1,"event_ts":10,"ingest_ts":11,"type":"ota","campaign_id":"C","status":"success","sw_version":"1.0"}"#,
+        ]);
         assert_eq!(out.len(), 1);
         let id = VinPseudonymiser::new("test-key").vin_id("ZZZH4FAT1NR6JVMDH");
         assert_eq!(out[0].key, id);
         assert_eq!(
             String::from_utf8(out[0].value.clone()).unwrap(),
-            format!(r#"{{"vin_id":"{id}","seq":1,"event_ts":10,"ingest_ts":11,"campaign_id":"C","status":"success","sw_version":"1.0"}}"#)
+            format!(
+                r#"{{"vin_id":"{id}","seq":1,"event_ts":10,"ingest_ts":11,"campaign_id":"C","status":"success","sw_version":"1.0"}}"#
+            )
         );
     }
 
     #[test]
     fn omits_null_fields_like_spark_to_json() {
-        let out = run(&[r#"{"vin":"V","seq":2,"event_ts":10,"ingest_ts":11,"type":"ota","campaign_id":"C","status":"failed","sw_version":null}"#]);
+        let out = run(&[
+            r#"{"vin":"V","seq":2,"event_ts":10,"ingest_ts":11,"type":"ota","campaign_id":"C","status":"failed","sw_version":null}"#,
+        ]);
         let v = String::from_utf8(out[0].value.clone()).unwrap();
         assert!(!v.contains("sw_version"), "{v}");
         assert!(!v.contains("\"vin\""), "raw VIN must never be written: {v}");

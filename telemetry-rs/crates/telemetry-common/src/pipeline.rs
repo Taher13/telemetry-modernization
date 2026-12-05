@@ -58,12 +58,22 @@ struct Batch {
     unparseable: u64,
 }
 
-pub async fn run<P: Processor>(cfg: &JobConfig, processor: &mut P, shutdown: &Shutdown) -> Result<RunStats> {
+pub async fn run<P: Processor>(
+    cfg: &JobConfig,
+    processor: &mut P,
+    shutdown: &Shutdown,
+) -> Result<RunStats> {
     let consumer = kafka::consumer(cfg)?;
     let producer = kafka::producer(cfg)?;
     blocking(|| producer.init_transactions(TIMEOUT)).context("init_transactions")?;
-    consumer.subscribe(&[&cfg.input_topic]).context("subscribe")?;
-    let mut drain = if cfg.exit_when_drained { Some(DrainTarget::snapshot(&consumer, &cfg.input_topic)?) } else { None };
+    consumer
+        .subscribe(&[&cfg.input_topic])
+        .context("subscribe")?;
+    let mut drain = if cfg.exit_when_drained {
+        Some(DrainTarget::snapshot(&consumer, &cfg.input_topic)?)
+    } else {
+        None
+    };
     info!(job = %cfg.job_name, input = %cfg.input_topic, output = %cfg.output_topic,
           transactional_id = %cfg.transactional_id, "started");
 
@@ -116,19 +126,32 @@ pub async fn run<P: Processor>(cfg: &JobConfig, processor: &mut P, shutdown: &Sh
     Ok(stats)
 }
 
-async fn poll_batch<P: Processor>(consumer: &StreamConsumer, cfg: &JobConfig, processor: &mut P) -> Result<Batch> {
-    let mut batch = Batch { outputs: Vec::new(), ranges: BTreeMap::new(), inputs: 0, unparseable: 0 };
+async fn poll_batch<P: Processor>(
+    consumer: &StreamConsumer,
+    cfg: &JobConfig,
+    processor: &mut P,
+) -> Result<Batch> {
+    let mut batch = Batch {
+        outputs: Vec::new(),
+        ranges: BTreeMap::new(),
+        inputs: 0,
+        unparseable: 0,
+    };
     let deadline = Instant::now() + cfg.batch_max_wait;
     while (batch.inputs as usize) < cfg.batch_max_records {
         let remaining = deadline.saturating_duration_since(Instant::now());
         if remaining.is_zero() {
             break;
         }
-        let msg: BorrowedMessage<'_> = match tokio::time::timeout(remaining, consumer.recv()).await {
+        let msg: BorrowedMessage<'_> = match tokio::time::timeout(remaining, consumer.recv()).await
+        {
             Err(_) => break,
             Ok(m) => m.context("consumer error")?,
         };
-        let range = batch.ranges.entry(msg.partition()).or_insert((msg.offset(), msg.offset()));
+        let range = batch
+            .ranges
+            .entry(msg.partition())
+            .or_insert((msg.offset(), msg.offset()));
         range.1 = msg.offset();
         batch.inputs += 1;
         match msg.payload().and_then(Event::parse) {
@@ -149,13 +172,28 @@ async fn commit_batch(
     producer.begin_transaction().context("begin_transaction")?;
     let mut deliveries = Vec::with_capacity(batch.outputs.len());
     for rec in &batch.outputs {
-        let fr = FutureRecord::to(&cfg.output_topic).key(rec.key.as_bytes()).payload(&rec.value);
-        deliveries.push(producer.send_result(fr).map_err(|(e, _)| e).context("enqueue output record")?);
+        let fr = FutureRecord::to(&cfg.output_topic)
+            .key(rec.key.as_bytes())
+            .payload(&rec.value);
+        deliveries.push(
+            producer
+                .send_result(fr)
+                .map_err(|(e, _)| e)
+                .context("enqueue output record")?,
+        );
     }
     for d in deliveries {
-        d.await.map_err(|_| anyhow!("delivery future cancelled"))?.map_err(|(e, _)| e).context("deliver output")?;
+        d.await
+            .map_err(|_| anyhow!("delivery future cancelled"))?
+            .map_err(|(e, _)| e)
+            .context("deliver output")?;
     }
-    info!(txn = txn_no, inputs = batch.inputs, outputs = batch.outputs.len(), "txn_produced");
+    info!(
+        txn = txn_no,
+        inputs = batch.inputs,
+        outputs = batch.outputs.len(),
+        "txn_produced"
+    );
     if !cfg.txn_hold.is_zero() {
         tokio::time::sleep(cfg.txn_hold).await;
     }
@@ -164,16 +202,25 @@ async fn commit_batch(
     for (p, (_, last)) in &batch.ranges {
         offsets.add_partition_offset(&cfg.input_topic, *p, Offset::Offset(last + 1))?;
     }
-    let group = consumer.group_metadata().ok_or_else(|| anyhow!("consumer has no group metadata"))?;
-    blocking(|| producer.send_offsets_to_transaction(&offsets, &group, TIMEOUT)).context("send_offsets_to_transaction")?;
+    let group = consumer
+        .group_metadata()
+        .ok_or_else(|| anyhow!("consumer has no group metadata"))?;
+    blocking(|| producer.send_offsets_to_transaction(&offsets, &group, TIMEOUT))
+        .context("send_offsets_to_transaction")?;
     blocking(|| producer.commit_transaction(TIMEOUT)).context("commit_transaction")?;
     info!(txn = txn_no, "txn_committed");
     Ok(())
 }
 
-fn rewind(consumer: &StreamConsumer, topic: &str, ranges: &BTreeMap<i32, (i64, i64)>) -> Result<()> {
+fn rewind(
+    consumer: &StreamConsumer,
+    topic: &str,
+    ranges: &BTreeMap<i32, (i64, i64)>,
+) -> Result<()> {
     for (p, (first, _)) in ranges {
-        consumer.seek(topic, *p, Offset::Offset(*first), TIMEOUT).context("rewinding consumer after abort")?;
+        consumer
+            .seek(topic, *p, Offset::Offset(*first), TIMEOUT)
+            .context("rewinding consumer after abort")?;
     }
     Ok(())
 }
