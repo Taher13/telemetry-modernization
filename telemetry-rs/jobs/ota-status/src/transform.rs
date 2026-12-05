@@ -51,7 +51,10 @@ pub fn transform(payload: &[u8], vin: &VinPseudonymiser) -> Option<OutputRecord>
         sw_version: event.sw_version,
     };
     let value = serde_json::to_vec(&out).expect("OtaStatus always serialises");
-    Some(OutputRecord { key: out.vin_id, value })
+    Some(OutputRecord {
+        key: out.vin_id,
+        value,
+    })
 }
 
 #[cfg(test)]
@@ -68,25 +71,32 @@ mod tests {
 
     #[test]
     fn maps_ota_event_like_spark_to_json() {
-        let raw = format!(r#"{{"vin":"{VIN}","seq":7,"event_ts":1768435201000,"ingest_ts":1768435202000,"type":"ota","campaign_id":"CMP-2026-001","status":"installing","sw_version":"5.2.1"}}"#);
+        let raw = format!(
+            r#"{{"vin":"{VIN}","seq":7,"event_ts":1768435201000,"ingest_ts":1768435202000,"type":"ota","campaign_id":"CMP-2026-001","status":"installing","sw_version":"5.2.1"}}"#
+        );
         let out = transform(raw.as_bytes(), &p()).expect("ota events are emitted");
         assert_eq!(out.key, VIN_ID);
         assert_eq!(
             String::from_utf8(out.value).unwrap(),
-            format!(r#"{{"vin_id":"{VIN_ID}","seq":7,"event_ts":1768435201000,"ingest_ts":1768435202000,"campaign_id":"CMP-2026-001","status":"installing","sw_version":"5.2.1"}}"#)
+            format!(
+                r#"{{"vin_id":"{VIN_ID}","seq":7,"event_ts":1768435201000,"ingest_ts":1768435202000,"campaign_id":"CMP-2026-001","status":"installing","sw_version":"5.2.1"}}"#
+            )
         );
     }
 
     #[test]
     fn never_writes_the_raw_vin() {
-        let raw = format!(r#"{{"vin":"{VIN}","seq":1,"event_ts":1,"ingest_ts":2,"type":"ota","campaign_id":"C","status":"success","sw_version":"1"}}"#);
+        let raw = format!(
+            r#"{{"vin":"{VIN}","seq":1,"event_ts":1,"ingest_ts":2,"type":"ota","campaign_id":"C","status":"success","sw_version":"1"}}"#
+        );
         let out = transform(raw.as_bytes(), &p()).unwrap();
         assert!(!String::from_utf8(out.value).unwrap().contains(VIN));
     }
 
     #[test]
     fn omits_null_fields_like_spark() {
-        let raw = format!(r#"{{"vin":"{VIN}","seq":1,"event_ts":1,"type":"ota","status":"failed"}}"#);
+        let raw =
+            format!(r#"{{"vin":"{VIN}","seq":1,"event_ts":1,"type":"ota","status":"failed"}}"#);
         let out = transform(raw.as_bytes(), &p()).unwrap();
         assert_eq!(
             String::from_utf8(out.value).unwrap(),
@@ -96,7 +106,9 @@ mod tests {
 
     #[test]
     fn drops_other_types_sentinel_and_garbage() {
-        let battery = format!(r#"{{"vin":"{VIN}","seq":1,"event_ts":1,"ingest_ts":2,"type":"battery","soc_pct":50.0}}"#);
+        let battery = format!(
+            r#"{{"vin":"{VIN}","seq":1,"event_ts":1,"ingest_ts":2,"type":"battery","soc_pct":50.0}}"#
+        );
         let sentinel = r#"{"vin":"ZZZ00000000000000","seq":1,"event_ts":4000000000000,"ingest_ts":1,"type":"ota","status":"success"}"#;
         assert!(transform(battery.as_bytes(), &p()).is_none());
         assert!(transform(sentinel.as_bytes(), &p()).is_none());
@@ -105,7 +117,12 @@ mod tests {
 
     #[test]
     fn duplicates_pass_through_like_spark() {
-        let raw = format!(r#"{{"vin":"{VIN}","seq":9,"event_ts":1,"ingest_ts":2,"type":"ota","campaign_id":"C","status":"downloading","sw_version":"1"}}"#);
-        assert_eq!(transform(raw.as_bytes(), &p()), transform(raw.as_bytes(), &p()));
+        let raw = format!(
+            r#"{{"vin":"{VIN}","seq":9,"event_ts":1,"ingest_ts":2,"type":"ota","campaign_id":"C","status":"downloading","sw_version":"1"}}"#
+        );
+        assert_eq!(
+            transform(raw.as_bytes(), &p()),
+            transform(raw.as_bytes(), &p())
+        );
     }
 }

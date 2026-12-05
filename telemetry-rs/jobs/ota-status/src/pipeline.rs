@@ -53,10 +53,16 @@ pub async fn run(cfg: &JobConfig, mut shutdown: Shutdown) -> Result<RunStats> {
 
     // Fences any previous incarnation with the same transactional.id and aborts its open transaction.
     blocking(|| producer.init_transactions(CLIENT_TIMEOUT)).context("init_transactions")?;
-    consumer.subscribe(&[&cfg.input_topic]).context("subscribe")?;
+    consumer
+        .subscribe(&[&cfg.input_topic])
+        .context("subscribe")?;
 
     // Replay mode: remember where the input ends now, stop once it is all committed.
-    let drain_target = if cfg.until_drained { Some(kafka::end_offsets(&consumer, &cfg.input_topic)?) } else { None };
+    let drain_target = if cfg.until_drained {
+        Some(kafka::end_offsets(&consumer, &cfg.input_topic)?)
+    } else {
+        None
+    };
     let mut committed: HashMap<i32, i64> = match &drain_target {
         Some(t) => kafka::committed_offsets(&consumer, &cfg.input_topic, t.keys().copied())?,
         None => HashMap::new(),
@@ -81,17 +87,30 @@ pub async fn run(cfg: &JobConfig, mut shutdown: Shutdown) -> Result<RunStats> {
         let batch = next_batch(&consumer, cfg, &mut shutdown).await;
         if batch.is_empty() {
             if let Some(target) = &drain_target {
-                committed = kafka::committed_offsets(&consumer, &cfg.input_topic, target.keys().copied())?;
+                committed =
+                    kafka::committed_offsets(&consumer, &cfg.input_topic, target.keys().copied())?;
             }
             continue;
         }
         batch_no += 1;
 
-        let outputs: Vec<OutputRecord> =
-            batch.iter().filter_map(|m| m.payload().and_then(|p| transform(p, &vin))).collect();
+        let outputs: Vec<OutputRecord> = batch
+            .iter()
+            .filter_map(|m| m.payload().and_then(|p| transform(p, &vin)))
+            .collect();
         let next_offsets = next_offsets(&batch);
 
-        match commit_batch(&producer, &consumer, cfg, batch_no, batch.len(), &outputs, &next_offsets).await {
+        match commit_batch(
+            &producer,
+            &consumer,
+            cfg,
+            batch_no,
+            batch.len(),
+            &outputs,
+            &next_offsets,
+        )
+        .await
+        {
             Ok(()) => {
                 consecutive_aborts = 0;
                 stats.transactions_committed += 1;
@@ -115,7 +134,8 @@ pub async fn run(cfg: &JobConfig, mut shutdown: Shutdown) -> Result<RunStats> {
                     bail!("{consecutive_aborts} consecutive aborted transactions, giving up: {e}");
                 }
                 rewind(&consumer, &batch)?;
-                tokio::time::sleep(Duration::from_millis(200 * u64::from(consecutive_aborts))).await;
+                tokio::time::sleep(Duration::from_millis(200 * u64::from(consecutive_aborts)))
+                    .await;
             }
         }
     }
@@ -137,14 +157,19 @@ async fn commit_batch(
 
     let mut deliveries = Vec::with_capacity(outputs.len());
     for rec in outputs {
-        let mut record = FutureRecord::to(&cfg.output_topic).key(rec.key.as_str()).payload(rec.value.as_slice());
+        let mut record = FutureRecord::to(&cfg.output_topic)
+            .key(rec.key.as_str())
+            .payload(rec.value.as_slice());
         loop {
             match producer.send_result(record) {
                 Ok(delivery) => {
                     deliveries.push(delivery);
                     break;
                 }
-                Err((KafkaError::MessageProduction(rdkafka::types::RDKafkaErrorCode::QueueFull), r)) => {
+                Err((
+                    KafkaError::MessageProduction(rdkafka::types::RDKafkaErrorCode::QueueFull),
+                    r,
+                )) => {
                     record = r;
                     tokio::time::sleep(Duration::from_millis(5)).await;
                 }
@@ -167,7 +192,12 @@ async fn commit_batch(
     let group = consumer.group_metadata().ok_or(KafkaError::Canceled)?;
     blocking(|| producer.send_offsets_to_transaction(&tpl, &group, CLIENT_TIMEOUT))?;
 
-    info!(batch = batch_no, inputs, outputs = outputs.len(), "txn_open");
+    info!(
+        batch = batch_no,
+        inputs,
+        outputs = outputs.len(),
+        "txn_open"
+    );
     if !cfg.fault_pause_before_commit.is_zero() {
         tokio::time::sleep(cfg.fault_pause_before_commit).await;
     }
@@ -177,7 +207,11 @@ async fn commit_batch(
 }
 
 /// Up to `batch_max_messages` messages, waiting at most `batch_max_wait` for the batch to fill.
-async fn next_batch(consumer: &StreamConsumer, cfg: &JobConfig, shutdown: &mut Shutdown) -> Vec<OwnedMessage> {
+async fn next_batch(
+    consumer: &StreamConsumer,
+    cfg: &JobConfig,
+    shutdown: &mut Shutdown,
+) -> Vec<OwnedMessage> {
     let mut batch = Vec::new();
     let deadline = tokio::time::Instant::now() + cfg.batch_max_wait;
     while batch.len() < cfg.batch_max_messages {
@@ -224,7 +258,9 @@ fn rewind(consumer: &StreamConsumer, batch: &[OwnedMessage]) -> Result<()> {
 }
 
 fn is_drained(target: &HashMap<i32, i64>, committed: &HashMap<i32, i64>) -> bool {
-    target.iter().all(|(p, &end)| end == 0 || committed.get(p).is_some_and(|&c| c >= end))
+    target
+        .iter()
+        .all(|(p, &end)| end == 0 || committed.get(p).is_some_and(|&c| c >= end))
 }
 
 fn is_fatal(e: &KafkaError) -> bool {
@@ -242,7 +278,15 @@ mod tests {
     use rdkafka::message::{OwnedHeaders, Timestamp};
 
     fn msg(partition: i32, offset: i64) -> OwnedMessage {
-        OwnedMessage::new(None, None, "t".into(), Timestamp::NotAvailable, partition, offset, None::<OwnedHeaders>)
+        OwnedMessage::new(
+            None,
+            None,
+            "t".into(),
+            Timestamp::NotAvailable,
+            partition,
+            offset,
+            None::<OwnedHeaders>,
+        )
     }
 
     #[test]

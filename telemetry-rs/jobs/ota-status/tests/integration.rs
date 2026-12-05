@@ -22,20 +22,37 @@ fn bootstrap() -> String {
 }
 
 async fn create_topics(names: &[&str]) {
-    let admin: AdminClient<DefaultClientContext> =
-        ClientConfig::new().set("bootstrap.servers", bootstrap()).create().unwrap();
-    let topics: Vec<NewTopic> = names.iter().map(|n| NewTopic::new(n, 2, TopicReplication::Fixed(1))).collect();
-    for r in admin.create_topics(&topics, &AdminOptions::new()).await.unwrap() {
+    let admin: AdminClient<DefaultClientContext> = ClientConfig::new()
+        .set("bootstrap.servers", bootstrap())
+        .create()
+        .unwrap();
+    let topics: Vec<NewTopic> = names
+        .iter()
+        .map(|n| NewTopic::new(n, 2, TopicReplication::Fixed(1)))
+        .collect();
+    for r in admin
+        .create_topics(&topics, &AdminOptions::new())
+        .await
+        .unwrap()
+    {
         r.unwrap();
     }
 }
 
 async fn produce(topic: &str, events: &[String]) {
-    let p: FutureProducer = ClientConfig::new().set("bootstrap.servers", bootstrap()).create().unwrap();
+    let p: FutureProducer = ClientConfig::new()
+        .set("bootstrap.servers", bootstrap())
+        .create()
+        .unwrap();
     for e in events {
         let vin: serde_json::Value = serde_json::from_str(e).unwrap();
         let key = vin["vin"].as_str().unwrap().to_string();
-        p.send(FutureRecord::to(topic).key(&key).payload(e), Duration::from_secs(10)).await.unwrap();
+        p.send(
+            FutureRecord::to(topic).key(&key).payload(e),
+            Duration::from_secs(10),
+        )
+        .await
+        .unwrap();
     }
 }
 
@@ -59,7 +76,11 @@ fn read_committed(topic: &str, expected_at_least: usize) -> Vec<(String, serde_j
                 quiet_since = std::time::Instant::now();
             }
             Some(Err(e)) => panic!("consumer error: {e}"),
-            None if out.len() >= expected_at_least && quiet_since.elapsed() > Duration::from_secs(3) => break,
+            None if out.len() >= expected_at_least
+                && quiet_since.elapsed() > Duration::from_secs(3) =>
+            {
+                break
+            }
             None => {}
         }
     }
@@ -90,7 +111,11 @@ async fn replays_input_exactly_once_and_resumes_from_committed_offsets() {
 
     let vin = "ZZZ1A2B3C4D5E6F70";
     let ota = |seq: i64, status: &str| {
-        format!(r#"{{"vin":"{vin}","seq":{seq},"event_ts":{},"ingest_ts":{},"type":"ota","campaign_id":"CMP-2026-001","status":"{status}","sw_version":"5.0.1"}}"#, 1000 + seq, 2000 + seq)
+        format!(
+            r#"{{"vin":"{vin}","seq":{seq},"event_ts":{},"ingest_ts":{},"type":"ota","campaign_id":"CMP-2026-001","status":"{status}","sw_version":"5.0.1"}}"#,
+            1000 + seq,
+            2000 + seq
+        )
     };
     let events = vec![
         ota(1, "downloading"),
@@ -102,7 +127,9 @@ async fn replays_input_exactly_once_and_resumes_from_committed_offsets() {
     ];
     produce(&input, &events).await;
 
-    let stats = pipeline::run(&config(&input, &output, &group), Shutdown::never()).await.unwrap();
+    let stats = pipeline::run(&config(&input, &output, &group), Shutdown::never())
+        .await
+        .unwrap();
     assert_eq!(stats.input_messages, 6);
     assert_eq!(stats.output_records, 4);
     assert!(stats.transactions_committed >= 2);
@@ -110,12 +137,22 @@ async fn replays_input_exactly_once_and_resumes_from_committed_offsets() {
     let out = read_committed(&output, 4);
     assert_eq!(out.len(), 4, "{out:?}");
     let vin_id = VinPseudonymiser::new(KEY).pseudonymise(vin);
-    assert!(out.iter().all(|(k, v)| k == &vin_id && v["vin_id"] == vin_id.as_str() && v.get("vin").is_none()));
-    let seqs: Vec<i64> = out.iter().map(|(_, v)| v["seq"].as_i64().unwrap()).collect();
-    assert_eq!(seqs.iter().copied().collect::<HashSet<_>>(), HashSet::from([1, 3, 4]));
+    assert!(out
+        .iter()
+        .all(|(k, v)| k == &vin_id && v["vin_id"] == vin_id.as_str() && v.get("vin").is_none()));
+    let seqs: Vec<i64> = out
+        .iter()
+        .map(|(_, v)| v["seq"].as_i64().unwrap())
+        .collect();
+    assert_eq!(
+        seqs.iter().copied().collect::<HashSet<_>>(),
+        HashSet::from([1, 3, 4])
+    );
 
     // A second run with the same group resumes from the committed offsets: nothing is re-emitted.
-    let again = pipeline::run(&config(&input, &output, &group), Shutdown::never()).await.unwrap();
+    let again = pipeline::run(&config(&input, &output, &group), Shutdown::never())
+        .await
+        .unwrap();
     assert_eq!(again.input_messages, 0);
     assert_eq!(read_committed(&output, 4).len(), 4);
 }

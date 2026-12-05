@@ -31,7 +31,10 @@ pub struct JobConfig {
 }
 
 fn env_or(name: &str, default: &str) -> String {
-    std::env::var(name).ok().filter(|v| !v.is_empty()).unwrap_or_else(|| default.to_string())
+    std::env::var(name)
+        .ok()
+        .filter(|v| !v.is_empty())
+        .unwrap_or_else(|| default.to_string())
 }
 
 fn env_parse<T: std::str::FromStr>(name: &str, default: T) -> Result<T>
@@ -39,7 +42,9 @@ where
     T::Err: std::error::Error + Send + Sync + 'static,
 {
     match std::env::var(name) {
-        Ok(v) if !v.is_empty() => v.parse::<T>().with_context(|| format!("invalid value for {name}: {v:?}")),
+        Ok(v) if !v.is_empty() => v
+            .parse::<T>()
+            .with_context(|| format!("invalid value for {name}: {v:?}")),
         _ => Ok(default),
     }
 }
@@ -62,9 +67,15 @@ impl JobConfig {
             batch_max_messages: env_parse("BATCH_MAX_MESSAGES", 1000)?,
             batch_max_wait: Duration::from_millis(env_parse("BATCH_MAX_WAIT_MS", 500)?),
             session_timeout_ms: env_parse("SESSION_TIMEOUT_MS", 6000)?,
-            transaction_timeout: Duration::from_millis(env_parse("TRANSACTION_TIMEOUT_MS", 60_000)?),
+            transaction_timeout: Duration::from_millis(env_parse(
+                "TRANSACTION_TIMEOUT_MS",
+                60_000,
+            )?),
             until_drained: env_or("RUN_MODE", "service") == "until-drained",
-            fault_pause_before_commit: Duration::from_millis(env_parse("FAULT_PAUSE_BEFORE_COMMIT_MS", 0)?),
+            fault_pause_before_commit: Duration::from_millis(env_parse(
+                "FAULT_PAUSE_BEFORE_COMMIT_MS",
+                0,
+            )?),
         })
     }
 }

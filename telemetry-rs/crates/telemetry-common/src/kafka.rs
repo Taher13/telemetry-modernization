@@ -28,7 +28,10 @@ pub fn consumer(cfg: &JobConfig) -> Result<StreamConsumer> {
         .set("enable.auto.offset.store", "false")
         .set("auto.offset.reset", "earliest")
         .set("session.timeout.ms", cfg.session_timeout_ms.to_string())
-        .set("heartbeat.interval.ms", (cfg.session_timeout_ms / 6).max(500).to_string())
+        .set(
+            "heartbeat.interval.ms",
+            (cfg.session_timeout_ms / 6).max(500).to_string(),
+        )
         .set("enable.partition.eof", "false")
         .create()
         .context("creating consumer")
@@ -41,15 +44,24 @@ pub fn transactional_producer(cfg: &JobConfig) -> Result<FutureProducer> {
         .set("enable.idempotence", "true")
         .set("acks", "all")
         .set("linger.ms", "5")
-        .set("transaction.timeout.ms", cfg.transaction_timeout.as_millis().to_string())
+        .set(
+            "transaction.timeout.ms",
+            cfg.transaction_timeout.as_millis().to_string(),
+        )
         .create()
         .context("creating transactional producer")
 }
 
 /// High watermark of every partition of `topic` right now: the replay target in until-drained mode.
 pub fn end_offsets(consumer: &StreamConsumer, topic: &str) -> Result<HashMap<i32, i64>> {
-    let md = consumer.fetch_metadata(Some(topic), METADATA_TIMEOUT).context("fetching metadata")?;
-    let t = md.topics().iter().find(|t| t.name() == topic).context("topic missing from metadata")?;
+    let md = consumer
+        .fetch_metadata(Some(topic), METADATA_TIMEOUT)
+        .context("fetching metadata")?;
+    let t = md
+        .topics()
+        .iter()
+        .find(|t| t.name() == topic)
+        .context("topic missing from metadata")?;
     if let Some(err) = t.error() {
         anyhow::bail!("topic {topic} unavailable: {err:?}");
     }
@@ -62,7 +74,11 @@ pub fn end_offsets(consumer: &StreamConsumer, topic: &str) -> Result<HashMap<i32
 }
 
 /// Offsets committed by this consumer group for `partitions` of `topic` (missing = nothing committed yet).
-pub fn committed_offsets(consumer: &StreamConsumer, topic: &str, partitions: impl Iterator<Item = i32>) -> Result<HashMap<i32, i64>> {
+pub fn committed_offsets(
+    consumer: &StreamConsumer,
+    topic: &str,
+    partitions: impl Iterator<Item = i32>,
+) -> Result<HashMap<i32, i64>> {
     let mut tpl = TopicPartitionList::new();
     for p in partitions {
         tpl.add_partition(topic, p);
