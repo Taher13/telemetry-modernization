@@ -1,0 +1,18 @@
+# Privacy manifest for the Rust port of battery-health. Compared against
+# telemetry-spark/privacy/battery-health/privacy.yaml by `make privacy JOB=battery-health`.
+job: battery-health
+implementation: rust
+input_topics: [vehicle.telemetry.raw]
+output_topics: [battery.health.v1]
+fields_read: [vin, seq, event_ts, type, soc_pct, cell_temp_min_c, cell_temp_max_c]
+fields_written: [vin_id, window_start, window_end, avg_cell_temp_c, min_cell_temp_c, max_cell_temp_c, soc_delta_pct, event_count]
+transformations:
+  vin: hmac        # raw | hmac
+  location: none   # none | raw | geohash5
+retention_notes: >
+  Open windows (the Spark state store equivalent) are kept in memory and in a compacted, single-partition
+  state changelog topic (STATE_TOPIC, default `<group id>.state`) written in the same Kafka transaction as the
+  output. State is keyed by vin_id (HMAC), never by the raw VIN, and holds only the aggregation buffers of
+  windows the watermark has not passed yet (~15 minutes); a window's entry is tombstoned when it is emitted.
+  The raw VIN exists only in memory while one record is transformed. Input progress lives in the consumer
+  group's committed offsets. Output retention 90 days.
