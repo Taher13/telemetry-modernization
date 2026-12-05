@@ -1,0 +1,13 @@
+# Shadow rollout: the Rust port runs next to the Spark job on the same input, writes to
+# <topic>.shadow, and a comparator sidecar diffs the two topics. Nothing downstream changes.
+implementation: rust
+shadow:
+  enabled: true
+kafka:
+  groupId: ota-status-rs-shadow
+comparator:
+  enabled: true
+  primaryTopic: ota.status.v1
+  shadowTopic: ota.status.v1.shadow
+cutover:
+  enabled: false

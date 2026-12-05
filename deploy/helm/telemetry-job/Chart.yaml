@@ -1,0 +1,6 @@
+apiVersion: v2
+name: telemetry-job
+description: One telemetry stream job (Spark or its Rust port), with optional shadow mode and output comparator. Rollout story only; not deployed.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

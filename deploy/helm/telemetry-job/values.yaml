@@ -1,0 +1,44 @@
+# Default values: run the job as the primary producer of its output topic.
+job: ota-status                     # ota-status | battery-health | charging-sessions | dtc-enrichment
+implementation: rust                # rust | spark
+replicaCount: 1
+
+image:
+  repository: registry.example.invalid/telemetry/ota-status
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+kafka:
+  bootstrap: kafka.example.invalid:9092
+  inputTopic: vehicle.telemetry.raw
+  outputTopic: ota.status.v1
+  groupId: ota-status-rs
+
+# Name of an existing Secret with key VIN_HMAC_KEY. The key is never stored in values.
+vinHmacKeySecret: telemetry-vin-hmac
+
+shadow:
+  enabled: false
+  # In shadow mode the job writes to <outputTopic>.shadow and nothing downstream reads it.
+  topicSuffix: .shadow
+
+comparator:
+  enabled: false
+  image:
+    repository: registry.example.invalid/telemetry/output-comparator
+    tag: "0.1.0"
+  # Compares the primary (Spark) topic with the shadow (Rust) topic, both read_committed.
+  primaryTopic: ota.status.v1
+  shadowTopic: ota.status.v1.shadow
+  windowSeconds: 900
+  maxMismatchRatio: 0.0
+  metricsPort: 9102
+
+cutover:
+  # When true the Rust job writes the real topic and the Spark job must be scaled to zero.
+  # Only flipped by a reviewed change after the comparator has reported zero mismatches.
+  enabled: false
+
+resources:
+  requests: {cpu: 250m, memory: 256Mi}
+  limits: {cpu: "1", memory: 512Mi}

@@ -1,0 +1,55 @@
+{{- if and .Values.cutover.enabled .Values.shadow.enabled }}
+{{- fail "cutover.enabled and shadow.enabled are mutually exclusive" }}
+{{- end }}
+# StatefulSet so each replica has a stable ordinal: INSTANCE_ID feeds the Kafka transactional.id,
+# which lets a restarted replica fence its previous incarnation.
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ include "telemetry-job.fullname" . }}
+  labels:
+    {{- include "telemetry-job.labels" . | nindent 4 }}
+spec:
+  serviceName: {{ include "telemetry-job.fullname" . }}
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ include "telemetry-job.fullname" . }}
+  template:
+    metadata:
+      labels:
+        {{- include "telemetry-job.labels" . | nindent 8 }}
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: job
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          envFrom:
+            - configMapRef:
+                name: {{ include "telemetry-job.fullname" . }}
+          env:
+            - name: INSTANCE_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: VIN_HMAC_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.vinHmacKeySecret }}
+                  key: VIN_HMAC_KEY
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+        {{- if .Values.comparator.enabled }}
+        - name: comparator
+          image: "{{ .Values.comparator.image.repository }}:{{ .Values.comparator.image.tag }}"
+          envFrom:
+            - configMapRef:
+                name: {{ include "telemetry-job.fullname" . }}
+          ports:
+            - name: metrics
+              containerPort: {{ .Values.comparator.metricsPort }}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {cpu: 250m, memory: 128Mi}
+        {{- end }}
