@@ -309,7 +309,10 @@ async fn collect(
                                 .find_partition(&cfg.input_topic, p)
                                 .map(|e| e.offset())
                             {
-                                if o >= plan[&p].1 && buffered.get(&p).map_or(true, |q| q.is_empty()) {
+                                // Also covers ranges removed by retention: the consumer resets to the earliest
+                                // retained offset and nothing in the range is left to read (Spark's
+                                // failOnDataLoss=false skips it too).
+                                if o >= plan[&p].1 {
                                     next.insert(p, plan[&p].1);
                                 }
                             }
