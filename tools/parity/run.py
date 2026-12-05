@@ -156,8 +156,9 @@ def main() -> int:
     outputs["Rust"] = normalise(read_topic(rust_topic), job)
     write_outputs(job, "rust", outputs["Rust"])
 
-    spark_vals = Counter(r["value"] for r in outputs["Spark"])
-    rust_vals = Counter(r["value"] for r in outputs["Rust"])
+    # A record is its (key, value) pair: a value published under the wrong key is a difference.
+    spark_vals = Counter((r["key"], r["value"]) for r in outputs["Spark"])
+    rust_vals = Counter((r["key"], r["value"]) for r in outputs["Rust"])
     only_spark = list((spark_vals - rust_vals).elements())
     only_rust = list((rust_vals - spark_vals).elements())
     spark_parts = {(r["key"], r["partition"]) for r in outputs["Spark"]}
@@ -188,8 +189,8 @@ def main() -> int:
     if not ok:
         lines += ["## Differences (up to 20 examples)", ""]
         for side, vals in (("only in Spark", only_spark), ("only in Rust", only_rust)):
-            for v in vals[: MAX_EXAMPLES // 2]:
-                lines.append(f"- {side}: `{v}`")
+            for k, v in vals[: MAX_EXAMPLES // 2]:
+                lines.append(f"- {side}: key `{k}` value `{v}`")
         lines.append("")
     lines += ["## Edge cases", "",
               "Counts come from `data/recorded/manifest.json`, restricted to events of type "

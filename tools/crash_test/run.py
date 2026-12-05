@@ -83,7 +83,7 @@ def main() -> int:
     WORK.mkdir(exist_ok=True)
     print(f"[crash-test] loaded {n_in} records; clean run...", flush=True)
     run_rust(job, clean_topic, f"crash-{job.name}-clean", WORK / f"crash-{job.name}-clean.log")
-    clean = Counter(r["value"] for r in normalise(read_topic(clean_topic), job))
+    clean = Counter((r["key"], r["partition"], r["value"]) for r in normalise(read_topic(clean_topic), job))
 
     rng = random.Random(SEED)
     log = WORK / f"crash-{job.name}-crash.log"
@@ -100,7 +100,7 @@ def main() -> int:
     run_rust(job, crash_topic, group, WORK / f"crash-{job.name}-final.log")
 
     crashed_recs = normalise(read_topic(crash_topic), job)
-    crashed = Counter(r["value"] for r in crashed_recs)
+    crashed = Counter((r["key"], r["partition"], r["value"]) for r in crashed_recs)
     uncommitted = len(read_topic(crash_topic, isolation="read_uncommitted"))
     duplicates = sum((crashed - clean).values())
     missing = sum((clean - crashed).values())
