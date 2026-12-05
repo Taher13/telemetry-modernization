@@ -1,0 +1,22 @@
+[package]
+name = "battery-health"
+version = "0.1.0"
+description = "Rust port of BatteryHealthAggregator: 5-minute event-time windows per VIN, 10-minute watermark, exactly-once via Kafka transactions."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "battery-health"
+path = "src/main.rs"
+
+[dependencies]
+telemetry-common.workspace = true
+rdkafka.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+uuid.workspace = true
