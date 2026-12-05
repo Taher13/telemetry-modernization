@@ -15,7 +15,7 @@ use std::collections::BTreeMap;
 use std::time::{Duration, Instant};
 
 use anyhow::{anyhow, bail, Context, Result};
-use rdkafka::consumer::{Consumer, StreamConsumer};
+use rdkafka::consumer::{Consumer, ConsumerGroupMetadata, StreamConsumer};
 use rdkafka::error::KafkaError;
 use rdkafka::message::{BorrowedMessage, Message};
 use rdkafka::producer::{FutureProducer, FutureRecord, Producer};
@@ -56,6 +56,10 @@ struct Batch {
     ranges: BTreeMap<i32, (i64, i64)>,
     inputs: u64,
     unparseable: u64,
+    /// Group generation the batch was read under, captured when its first record arrived. If the group
+    /// rebalances before commit, the broker rejects these offsets (stale generation, KIP-447), the
+    /// transaction aborts, and records from revoked partitions are never committed by this instance.
+    group: Option<ConsumerGroupMetadata>,
 }
 
 pub async fn run<P: Processor>(
@@ -91,7 +95,7 @@ pub async fn run<P: Processor>(
         if batch.ranges.is_empty() {
             continue;
         }
-        match commit_batch(cfg, &producer, &consumer, &batch, stats.transactions + 1).await {
+        match commit_batch(cfg, &producer, &batch, stats.transactions + 1).await {
             Ok(()) => {
                 retries = 0;
                 processor.on_commit();
@@ -136,6 +140,7 @@ async fn poll_batch<P: Processor>(
         ranges: BTreeMap::new(),
         inputs: 0,
         unparseable: 0,
+        group: None,
     };
     let deadline = Instant::now() + cfg.batch_max_wait;
     while (batch.inputs as usize) < cfg.batch_max_records {
@@ -154,6 +159,9 @@ async fn poll_batch<P: Processor>(
             .or_insert((msg.offset(), msg.offset()));
         range.1 = msg.offset();
         batch.inputs += 1;
+        if batch.group.is_none() {
+            batch.group = consumer.group_metadata();
+        }
         match msg.payload().and_then(Event::parse) {
             Some(event) => batch.outputs.extend(processor.process(&event)),
             None => batch.unparseable += 1,
@@ -165,7 +173,6 @@ async fn poll_batch<P: Processor>(
 async fn commit_batch(
     cfg: &JobConfig,
     producer: &FutureProducer,
-    consumer: &StreamConsumer,
     batch: &Batch,
     txn_no: u64,
 ) -> Result<()> {
@@ -202,10 +209,11 @@ async fn commit_batch(
     for (p, (_, last)) in &batch.ranges {
         offsets.add_partition_offset(&cfg.input_topic, *p, Offset::Offset(last + 1))?;
     }
-    let group = consumer
-        .group_metadata()
+    let group = batch
+        .group
+        .as_ref()
         .ok_or_else(|| anyhow!("consumer has no group metadata"))?;
-    blocking(|| producer.send_offsets_to_transaction(&offsets, &group, TIMEOUT))
+    blocking(|| producer.send_offsets_to_transaction(&offsets, group, TIMEOUT))
         .context("send_offsets_to_transaction")?;
     blocking(|| producer.commit_transaction(TIMEOUT)).context("commit_transaction")?;
     info!(txn = txn_no, "txn_committed");
@@ -217,7 +225,12 @@ fn rewind(
     topic: &str,
     ranges: &BTreeMap<i32, (i64, i64)>,
 ) -> Result<()> {
+    // Partitions revoked by a rebalance resume from their committed offset wherever they land next.
+    let assigned = consumer.assignment().context("reading assignment")?;
     for (p, (first, _)) in ranges {
+        if assigned.find_partition(topic, *p).is_none() {
+            continue;
+        }
         consumer
             .seek(topic, *p, Offset::Offset(*first), TIMEOUT)
             .context("rewinding consumer after abort")?;
