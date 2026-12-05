@@ -48,6 +48,9 @@ use crate::transform::{parse, OutputRecord};
 const MAX_CONSECUTIVE_ABORTS: u32 = 5;
 const CLIENT_TIMEOUT: Duration = Duration::from_secs(30);
 const RESTORE_TIMEOUT: Duration = Duration::from_secs(120);
+/// How long a planned partition may stay unassigned before the job assumes another instance owns it. A
+/// single instance picks up new partitions at its next metadata refresh (librdkafka default: 5 min).
+const UNASSIGNED_GRACE: Duration = Duration::from_secs(10 * 60);
 
 #[derive(Debug, Default, Clone, PartialEq, Eq)]
 pub struct RunStats {
@@ -259,6 +262,7 @@ async fn collect(
 ) -> Result<Option<Vec<OwnedMessage>>> {
     let mut next: HashMap<i32, i64> = plan.iter().map(|(&p, &(from, _))| (p, from)).collect();
     let mut batch = Vec::new();
+    let mut unassigned_since: Option<Instant> = None;
     let take = |m: OwnedMessage,
                 next: &mut HashMap<i32, i64>,
                 batch: &mut Vec<OwnedMessage>,
@@ -303,17 +307,25 @@ async fn collect(
                 Ok(Err(e)) => warn!(error = %e, "consumer error"),
                 Err(_elapsed) => {
                     let assigned = consumer.assignment().context("consumer assignment")?;
-                    if assigned.count() > 0 {
-                        if let Some(p) = pending
-                            .iter()
-                            .find(|&&p| assigned.find_partition(&cfg.input_topic, p).is_none())
-                        {
-                            bail!(
+                    let unassigned = pending
+                        .iter()
+                        .find(|&&p| assigned.find_partition(&cfg.input_topic, p).is_none());
+                    match unassigned {
+                        // Empty assignment: still joining or rebalancing.
+                        Some(_) if assigned.count() == 0 => unassigned_since = None,
+                        None => unassigned_since = None,
+                        Some(p) => {
+                            let since = *unassigned_since.get_or_insert_with(Instant::now);
+                            if since.elapsed() < UNASSIGNED_GRACE {
+                                warn!(partition = p, "planned partition not assigned yet, waiting for a rebalance");
+                            } else {
+                                bail!(
                                 "partition {p} of {} is assigned to another consumer in group {}; \
                                  this stateful job must run as a single instance (replicas: 1)",
                                 cfg.input_topic,
                                 cfg.group_id
-                            );
+                                );
+                            }
                         }
                     }
                     // Offsets without a deliverable message (transaction markers, aborted records): the
