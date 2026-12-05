@@ -188,3 +188,48 @@ async fn windows_are_emitted_once_with_spark_watermark_semantics_and_state_survi
     assert_eq!(again.output_records, 0);
     assert_eq!(read_committed(&output, 3).len(), 3);
 }
+
+async fn run_case(
+    events: &[String],
+    batch_max_messages: usize,
+) -> Vec<(String, serde_json::Value)> {
+    let run = uuid::Uuid::new_v4();
+    let input = format!("it.raw.{run}");
+    let output = format!("it.battery.{run}");
+    let group = format!("it-battery-{run}");
+    create_topics(&[&input], 1).await;
+    create_topics(&[&output], 1).await;
+    produce(&input, events).await;
+    std::env::set_var("MAX_OFFSETS_PER_TRIGGER", "2");
+    let mut cfg = config(&input, &output, &group);
+    cfg.batch_max_messages = batch_max_messages;
+    tokio::time::timeout(
+        Duration::from_secs(60),
+        pipeline::run(&cfg, Shutdown::never()),
+    )
+    .await
+    .expect("replay finishes")
+    .unwrap();
+    read_committed(&output, 1)
+}
+
+const SENTINEL: &str = r#"{"vin":"ZZZ00000000000000","seq":1,"event_ts":1771027200000,"ingest_ts":1,"type":"battery","soc_pct":1.0}"#;
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[ignore = "needs a Kafka broker: make up && make rust-it"]
+async fn windows_closed_by_the_last_micro_batch_are_emitted_when_a_transaction_ends_on_it() {
+    // Micro-batches [a1, a2] [sentinel, ota] [ota, ota]: the last one closes the window without raising the
+    // max event time, and each transaction fills exactly on the last record of a micro-batch.
+    let a = "ZZZ1A2B3C4D5E6F70";
+    let events = vec![
+        battery(a, 1, T0),
+        battery(a, 2, T0 + MIN),
+        SENTINEL.to_string(),
+        ota(T0 + 2 * MIN),
+        ota(T0 + 2 * MIN),
+        ota(T0 + 2 * MIN),
+    ];
+    let out = run_case(&events, 2).await;
+    assert_eq!(out.len(), 1, "{out:?}");
+    assert_eq!(out[0].1["event_count"], 2);
+}

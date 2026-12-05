@@ -160,6 +160,7 @@ pub async fn run(cfg: &JobConfig, mut shutdown: Shutdown) -> Result<RunStats> {
                 }
                 Feed::BatchComplete => {
                     outputs.extend(state.finish_batch().into_iter().map(Into::into));
+                    changed = true;
                 }
                 Feed::Idle => break,
             }
