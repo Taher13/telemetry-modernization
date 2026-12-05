@@ -1,0 +1,9 @@
+job: dtc-enrichment
+implementation: spark            # DtcEnrichmentJob
+fields_read: [vin, seq, event_ts, type, codes]
+fields_written: [vin_id, seq, event_ts, code_index, code, system, severity]
+vin: hmac
+location: none
+output_topics: [dtc.events.v1]
+retention: >
+  dtc.events.v1 keeps 180 days (service and recall analysis).

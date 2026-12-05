@@ -1,0 +1,9 @@
+job: charging-sessions
+implementation: spark            # ChargingSessionJob
+fields_read: [vin, seq, event_ts, type, state, kwh, lat, lon]
+fields_written: [vin_id, session_start_ms, session_end_ms, start_seq, end_seq, event_count, energy_kwh, geohash5, end_reason]
+vin: hmac
+location: geohash5               # 5-character geohash of the session start (~5 km cell); raw lat/lon never written
+output_topics: [charging.sessions.v1]
+retention: >
+  charging.sessions.v1 keeps 30 days (charging map). Location is coarsened to geohash5 before it leaves the job.

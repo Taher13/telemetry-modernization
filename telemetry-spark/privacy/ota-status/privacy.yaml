@@ -1,0 +1,11 @@
+# Privacy manifest: what personal data this job reads, writes and how it transforms it.
+# tools/privacy compares this file with the Rust port's manifest (make privacy JOB=ota-status).
+job: ota-status
+implementation: spark            # OtaStatusJob
+fields_read: [vin, seq, event_ts, ingest_ts, type, campaign_id, status, sw_version]
+fields_written: [vin_id, seq, event_ts, ingest_ts, campaign_id, status, sw_version]
+vin: hmac                        # raw | hmac | none   (vin_id = hex(HMAC-SHA256(VIN_HMAC_KEY, vin))[0:32])
+location: none                   # none | raw | geohash5
+output_topics: [ota.status.v1]
+retention: >
+  ota.status.v1 keeps 30 days (fleet software dashboard). No raw VIN or location is written.
