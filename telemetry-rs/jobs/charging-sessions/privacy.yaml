@@ -1,0 +1,16 @@
+job: charging-sessions
+implementation: rust
+input_topics: [vehicle.telemetry.raw]
+output_topics: [charging.sessions.v1]
+fields_read: [vin, seq, event_ts, type, state, kwh, lat, lon]
+fields_written: [vin_id, session_start_ts, start_seq, session_end_ts, end_seq, kwh_delivered, geohash5, event_count, end_reason]
+transformations:
+  vin: hmac
+  location: geohash5
+retention_notes: >
+  Raw lat/lon are coarsened to a 5-character geohash before any state is kept and are never written.
+  The VIN is pseudonymised to vin_id on read; no raw VIN is kept in memory state or written anywhere.
+  The de-duplication state holds (vin_id, seq, event_ts) for 10 minutes of event time; session state
+  (vin_id, seqs, timestamps, kwh, geohash5) lives until stop or the 30-minute timeout. Both are persisted
+  in the job's compacted state changelog topic (<group>.state, tombstoned on eviction) so restarts are
+  exactly-once. Output retention 30 days.
