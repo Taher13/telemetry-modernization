@@ -1,0 +1,148 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  SBT: sbt -batch -Dsbt.log.noformat=true
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: "17", cache: sbt}
+      - uses: sbt/setup-sbt@v1
+      - uses: Swatinem/rust-cache@v2
+        with: {workspaces: telemetry-rs}
+      - uses: azure/setup-helm@v4
+      - name: sbt compile
+        run: make spark-build
+      - name: cargo build
+        run: make rust-build
+      - name: lint (rustfmt, clippy, helm)
+        run: make lint
+
+  test:
+    name: test
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: "17", cache: sbt}
+      - uses: sbt/setup-sbt@v1
+      - uses: Swatinem/rust-cache@v2
+        with: {workspaces: telemetry-rs}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.11", cache: pip, cache-dependency-path: tools/requirements.txt}
+      - name: Scala unit tests
+        run: make spark-test
+      - name: Rust unit tests
+        run: make rust-test
+      - name: harness unit tests
+        run: make py-test
+      - name: recorded data matches the seeded generator
+        run: make data-check
+      - name: Rust integration tests (Redpanda)
+        run: make .env rust-it
+
+  # Which ported jobs does this change touch? On main, every ported job.
+  detect:
+    name: detect ported jobs
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.jobs.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0}
+      - id: jobs
+        run: |
+          ported=$(ls -d telemetry-rs/jobs/*/ | xargs -n1 basename)
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            changed=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
+            touched=$(for j in $ported; do
+              echo "$changed" | grep -qE "^(telemetry-rs/jobs/$j/|telemetry-spark/privacy/$j/)" && echo "$j"; done || true)
+          else
+            touched=$ported
+          fi
+          json=$(printf '%s\n' $touched | jq -R . | jq -sc 'map(select(length > 0))')
+          echo "jobs=$json" >> "$GITHUB_OUTPUT"
+          echo "jobs to check: $json"
+
+  evidence:
+    name: evidence (${{ matrix.job }})
+    needs: [test, detect]
+    if: needs.detect.outputs.jobs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: write
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJson(needs.detect.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: "17", cache: sbt}
+      - uses: sbt/setup-sbt@v1
+      - uses: Swatinem/rust-cache@v2
+        with: {workspaces: telemetry-rs}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.11", cache: pip, cache-dependency-path: tools/requirements.txt}
+      - name: make demo-check JOB=${{ matrix.job }}
+        run: make demo-check JOB=${{ matrix.job }}
+      - name: upload reports/${{ matrix.job }}
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: reports-${{ matrix.job }}
+          path: reports/${{ matrix.job }}/
+          if-no-files-found: error
+      - name: post EVIDENCE.md on the PR
+        if: always() && github.event_name == 'pull_request' && hashFiles(format('reports/{0}/EVIDENCE.md', matrix.job)) != ''
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          header: evidence-${{ matrix.job }}
+          path: reports/${{ matrix.job }}/EVIDENCE.md
+
+  # Required status check. Re-runs the privacy diff on the parity output produced by `evidence`, so a privacy
+  # regression blocks the merge even if someone marks the evidence job as optional.
+  privacy:
+    name: privacy
+    needs: [detect, evidence]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.11", cache: pip, cache-dependency-path: tools/requirements.txt}
+      - uses: actions/download-artifact@v6
+        if: needs.detect.outputs.jobs != '[]'
+        with: {pattern: reports-*, path: artifacts}
+      - name: privacy diff for every touched ported job
+        env:
+          JOBS: ${{ needs.detect.outputs.jobs }}
+        run: |
+          if [ "${{ needs.detect.result }}" != success ]; then echo "detect failed"; exit 1; fi
+          if [ "$JOBS" = "[]" ]; then echo "No ported Rust job touched; nothing to check."; exit 0; fi
+          make .env venv
+          status=0
+          for job in $(echo "$JOBS" | jq -r '.[]'); do
+            mkdir -p reports/$job
+            cp -r artifacts/reports-$job/parity reports/$job/ 2>/dev/null || true
+            make privacy JOB=$job || status=1
+            cat reports/$job/PRIVACY_DIFF.md >> "$GITHUB_STEP_SUMMARY"
+          done
+          exit $status
