@@ -165,7 +165,8 @@ pub async fn run(cfg: &JobConfig, mut shutdown: Shutdown) -> Result<RunStats> {
                 Feed::Idle => break,
             }
         }
-        if !changed && inputs == 0 {
+        // Offsets can advance without a message (offset gaps, transaction markers): commit those too.
+        if !changed && inputs == 0 && next_offset == start {
             // Nothing new (service mode): block until input arrives or the batch wait elapses.
             feeder.wait(&consumer, deadline, &mut shutdown).await;
             continue;
