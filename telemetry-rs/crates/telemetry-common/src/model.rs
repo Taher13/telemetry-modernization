@@ -9,7 +9,7 @@ pub const SENTINEL_VIN: &str = "ZZZ00000000000000";
 #[derive(Debug, Clone, Deserialize, PartialEq)]
 pub struct RawEvent {
     pub vin: String,
-    pub seq: i64,
+    pub seq: Option<i64>, // nullable in Spark's schema too
     pub event_ts: i64,
     pub ingest_ts: Option<i64>,
     #[serde(rename = "type")]

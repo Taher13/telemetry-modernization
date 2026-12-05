@@ -16,7 +16,8 @@ use telemetry_common::vin::VinPseudonymiser;
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct OtaStatus {
     pub vin_id: String,
-    pub seq: i64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub seq: Option<i64>,
     pub event_ts: i64,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ingest_ts: Option<i64>,
@@ -91,6 +92,16 @@ mod tests {
         );
         let out = transform(raw.as_bytes(), &p()).unwrap();
         assert!(!String::from_utf8(out.value).unwrap().contains(VIN));
+    }
+
+    #[test]
+    fn missing_seq_is_omitted_not_dropped_like_spark() {
+        let raw = format!(r#"{{"vin":"{VIN}","event_ts":1,"type":"ota","status":"failed"}}"#);
+        let out = transform(raw.as_bytes(), &p()).unwrap();
+        assert_eq!(
+            String::from_utf8(out.value).unwrap(),
+            format!(r#"{{"vin_id":"{VIN_ID}","event_ts":1,"status":"failed"}}"#)
+        );
     }
 
     #[test]
