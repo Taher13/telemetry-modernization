@@ -241,7 +241,11 @@ async fn next_batch(
             _ = shutdown.requested() => break,
             received = tokio::time::timeout_at(deadline, consumer.recv()) => match received {
                 Err(_elapsed) => break,
-                Ok(Ok(msg)) => push_message(&mut batch, msg.detach()),
+                Ok(Ok(msg)) => push_message(&mut batch, msg.detach(), |topic, partition| {
+                    Ok(blocking(|| kafka::committed_offsets(consumer, topic, std::iter::once(partition)))?
+                        .get(&partition)
+                        .copied())
+                }),
                 Ok(Err(e)) => {
                     warn!(error = %e, "consumer error");
                     break;
@@ -253,20 +257,30 @@ async fn next_batch(
 }
 
 /// Adds `msg` to the batch. A partition re-read from an earlier offset (revoked and re-assigned to this
-/// instance mid-batch, so it resumed from the committed offset) replaces the batch's earlier copies of it,
-/// so no record is processed twice in one transaction.
-fn push_message(batch: &mut Vec<OwnedMessage>, msg: OwnedMessage) {
-    let rewound = batch.iter().any(|m| {
-        m.topic() == msg.topic() && m.partition() == msg.partition() && m.offset() >= msg.offset()
-    });
-    if rewound {
+/// instance mid-batch) resumed from its committed offset, or from the earliest retained offset if retention
+/// removed that. The batch keeps only its records of that partition that are neither committed (by any
+/// instance) nor about to be re-read, so no record is processed twice and none is skipped.
+/// `committed` looks up the partition's committed offset (`None` = nothing committed yet).
+fn push_message(
+    batch: &mut Vec<OwnedMessage>,
+    msg: OwnedMessage,
+    committed: impl FnOnce(&str, i32) -> Result<Option<i64>>,
+) {
+    let (topic, partition, resume) = (msg.topic().to_owned(), msg.partition(), msg.offset());
+    let same = |m: &OwnedMessage| m.topic() == topic && m.partition() == partition;
+    if batch.iter().any(|m| same(m) && m.offset() >= resume) {
+        let keep_from = match committed(&topic, partition) {
+            Ok(c) => c.unwrap_or(0),
+            Err(e) => {
+                warn!(topic, partition, error = %e, "committed offset lookup failed");
+                resume
+            }
+        };
         warn!(
-            topic = msg.topic(),
-            partition = msg.partition(),
-            offset = msg.offset(),
-            "partition re-read from an earlier offset, dropping its records from the batch"
+            topic,
+            partition, resume, keep_from, "partition re-read from an earlier offset"
         );
-        batch.retain(|m| !(m.topic() == msg.topic() && m.partition() == msg.partition()));
+        batch.retain(|m| !same(m) || (keep_from..resume).contains(&m.offset()));
     }
     batch.push(msg);
 }
@@ -359,17 +373,39 @@ mod tests {
         assert_eq!(next_offsets(&batch), HashMap::from([(0, 7), (1, 11)]));
     }
 
-    #[test]
-    fn re_read_partition_replaces_its_earlier_records_in_the_batch() {
+    fn push_all(committed: Option<i64>, msgs: &[(i32, i64)]) -> Vec<(i32, i64)> {
         let mut batch = Vec::new();
-        for m in [msg(0, 5), msg(1, 9), msg(0, 6), msg(0, 7), msg(1, 10)] {
-            push_message(&mut batch, m);
+        for &(p, o) in msgs {
+            push_message(&mut batch, msg(p, o), |_, _| Ok(committed));
         }
-        push_message(&mut batch, msg(0, 5));
-        push_message(&mut batch, msg(0, 6));
-        let got: Vec<(i32, i64)> = batch.iter().map(|m| (m.partition(), m.offset())).collect();
+        batch.iter().map(|m| (m.partition(), m.offset())).collect()
+    }
+
+    #[test]
+    fn re_read_from_committed_offset_replaces_the_earlier_copies() {
+        let got = push_all(
+            Some(5),
+            &[(0, 5), (1, 9), (0, 6), (0, 7), (1, 10), (0, 5), (0, 6)],
+        );
         assert_eq!(got, vec![(1, 9), (1, 10), (0, 5), (0, 6)]);
-        assert_eq!(next_offsets(&batch), HashMap::from([(0, 7), (1, 11)]));
+    }
+
+    #[test]
+    fn re_read_after_retention_keeps_the_uncommitted_prefix() {
+        // Committed 5, records 5..7 expired: the partition resumes at 7, 5 and 6 stay in the batch.
+        let got = push_all(Some(5), &[(0, 5), (0, 6), (0, 7), (0, 8), (0, 7)]);
+        assert_eq!(got, vec![(0, 5), (0, 6), (0, 7)]);
+        assert_eq!(
+            push_all(None, &[(0, 5), (0, 6), (0, 7), (0, 6)]),
+            vec![(0, 5), (0, 6)]
+        );
+    }
+
+    #[test]
+    fn re_read_after_another_instance_committed_drops_its_records() {
+        // Another instance committed up to 7 while it owned the partition: 5 and 6 are already done.
+        let got = push_all(Some(7), &[(0, 5), (0, 6), (0, 7), (0, 8), (0, 7)]);
+        assert_eq!(got, vec![(0, 7)]);
     }
 
     #[test]
