@@ -62,7 +62,13 @@ object TelemetryJob {
       .filter(col("vin").isNotNull && col("event_ts").isNotNull && col("type").isNotNull)
       .withColumn("event_time", timestamp_millis(col("event_ts")))
 
-  def notSentinel: Column = col("vin") =!= lit(RawEvent.SentinelVin)
+  /** `type = eventType` and not the sentinel. Nondeterministic on purpose: the optimiser must not push this
+    * filter below `withWatermark`, or the watermark would never see other event types or the far-future
+    * sentinel, and the last windows / sessions of a replay would never close. */
+  def isType(eventType: String): Column = {
+    val keep = udf((t: String, vin: String) => t == eventType && vin != RawEvent.SentinelVin).asNondeterministic()
+    keep(col("type"), col("vin"))
+  }
 
   def toKafka(out: DataFrame, cfg: JobConfig) = {
     val payload = out.columns.map(col)

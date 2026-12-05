@@ -33,7 +33,7 @@ object DtcEnrichmentJob extends TelemetryJob {
     val lookup = lookupRows().toDF("code", "system", "severity")
 
     raw
-      .filter(col("type") === "dtc" && TelemetryJob.notSentinel)
+      .filter(TelemetryJob.isType("dtc"))
       .select(
         VinPseudonymiser.column(cfg.vinHmacKey, col("vin")).as("vin_id"),
         col("seq"),

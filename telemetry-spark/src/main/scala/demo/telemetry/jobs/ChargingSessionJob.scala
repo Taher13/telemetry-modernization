@@ -6,7 +6,8 @@ import org.apache.spark.sql.functions._
 import org.apache.spark.sql.streaming.{GroupState, GroupStateTimeout, OutputMode}
 
 /** One charging event after de-duplication; location is already coarsened, raw lat/lon never reach state. */
-final case class ChargingEvent(vin_id: String, seq: Long, event_ts: Long, state: String, kwh: Double, geohash5: String)
+final case class ChargingEvent(vin_id: String, seq: Long, event_ts: Long, event_time: java.sql.Timestamp, state: String,
+                               kwh: Double, geohash5: String)
 
 /** Per-vehicle open session kept in the state store. */
 final case class OpenSession(startSeq: Long, startTs: Long, lastSeq: Long, lastTs: Long, kwh: Double,
@@ -43,12 +44,13 @@ object ChargingSessionJob extends TelemetryJob {
 
     raw
       .withWatermark("event_time", "10 minutes")
-      .filter(col("type") === "charging" && TelemetryJob.notSentinel)
+      .filter(TelemetryJob.isType("charging"))
       .dropDuplicates("vin", "seq", "event_time")
       .select(
         VinPseudonymiser.column(cfg.vinHmacKey, col("vin")).as("vin_id"),
         col("seq"),
         col("event_ts"),
+        col("event_time"), // keeps the watermark attached for EventTimeTimeout
         col("state"),
         coalesce(col("kwh"), lit(0.0)).as("kwh"),
         geohash5(col("lat"), col("lon")).as("geohash5")

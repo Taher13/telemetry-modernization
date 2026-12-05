@@ -25,7 +25,7 @@ object BatteryHealthAggregator extends TelemetryJob {
   override def transform(raw: DataFrame, cfg: JobConfig): DataFrame =
     raw
       .withWatermark("event_time", "10 minutes")
-      .filter(col("type") === "battery" && TelemetryJob.notSentinel)
+      .filter(TelemetryJob.isType("battery"))
       .groupBy(col("vin"), window(col("event_time"), "5 minutes"))
       .agg(
         round(avg((col("cell_temp_min_c") + col("cell_temp_max_c")) / 2), 3).as("avg_cell_temp_c"),

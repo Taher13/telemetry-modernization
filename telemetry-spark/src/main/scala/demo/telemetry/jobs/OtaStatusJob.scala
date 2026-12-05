@@ -19,7 +19,7 @@ object OtaStatusJob extends TelemetryJob {
 
   override def transform(raw: DataFrame, cfg: JobConfig): DataFrame =
     raw
-      .filter(col("type") === "ota" && TelemetryJob.notSentinel)
+      .filter(TelemetryJob.isType("ota"))
       .select(
         VinPseudonymiser.column(cfg.vinHmacKey, col("vin")).as("vin_id"),
         col("seq"),
