@@ -1,0 +1,33 @@
+{
+  "repo_notes": [
+    {
+      "content": "Fictional, synthetic demo: a vehicle telemetry pipeline mid-way through a migration from Scala/Spark Structured Streaming (telemetry-spark/) to Rust (telemetry-rs/). One input topic (vehicle.telemetry.raw) feeds four jobs: ota-status (ported to Rust), battery-health, charging-sessions and dtc-enrichment (Spark only, not yet ported). The Rust ota-status job is the template for every later port. A port is proven correct with `make demo-check JOB=<job>`: replay parity against Spark (tools/parity), a kill -9 crash test of the Rust job's transactions (tools/crash_test) and a privacy manifest diff plus output scan (tools/privacy). Reports land in reports/<job>/. The porting procedure is .agents/skills/port-spark-job/SKILL.md. All VINs use the made-up WMI ZZZ; VINs are pseudonymised as hex(HMAC-SHA256(VIN_HMAC_KEY, vin))[0:32] in both languages."
+    }
+  ],
+  "pages": [
+    {
+      "title": "Architecture and data flow",
+      "purpose": "Show how vehicle.telemetry.raw flows through the four jobs to ota.status.v1, battery.health.v1, charging.sessions.v1 and dtc.events.v1, and on to the downstream consumers: warranty analytics, battery service alerts, OTA campaign dashboard and charging map (docs/consumers.md). Cover the Spark common module, the Rust telemetry-common crate, the Redpanda broker in docker-compose.yml and the synthetic data generator."
+    },
+    {
+      "title": "Migration status",
+      "purpose": "Which jobs are ported: ota-status is ported (telemetry-rs/jobs/ota-status); battery-health, charging-sessions and dtc-enrichment exist only in Spark. Explain that `make parity JOB=<unported job>` fails with 'Rust job not ported yet' and how a job moves through shadow mode to cutover."
+    },
+    {
+      "title": "Ordering and exactly-once semantics",
+      "purpose": "Compare Spark and Rust: Spark's Kafka sink is at-least-once and replays a failed micro-batch; the Rust jobs consume read_committed with manual offsets and commit output plus input offsets in one Kafka transaction (send_offsets_to_transaction). Explain the global watermark, append-mode window emission, per-key ordering by partition (key = vin), the sentinel event and why events 8-12 minutes late are excluded from the recorded data."
+    },
+    {
+      "title": "Privacy field map",
+      "purpose": "For every job (Spark and Rust), list which VIN and location fields it reads and writes and how they are transformed (raw, hmac, geohash5), from the privacy.yaml manifests under telemetry-spark/privacy/ and telemetry-rs/jobs/*/privacy.yaml. Note that charging-sessions only writes a 5-character geohash and never raw lat/lon."
+    },
+    {
+      "title": "How to prove a port is correct",
+      "purpose": "Explain make parity, make crash-test, make privacy and make demo-check: what each runs, what each report (PARITY_REPORT.md, CRASH_TEST.md, PRIVACY_DIFF.md, EVIDENCE.md) contains, what makes each fail, and how CI runs demo-check on pull requests that touch telemetry-rs/jobs/<job>."
+    },
+    {
+      "title": "Rollout and shadow mode",
+      "purpose": "Explain deploy/helm/telemetry-job: values-shadow.yaml runs the Rust job writing <topic>.shadow next to Spark, a comparator sidecar diffs the two topics read_committed, and cutover.enabled (false by default) is the rollback flag. The chart is not deployed anywhere."
+    }
+  ]
+}
