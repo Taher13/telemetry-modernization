@@ -1,0 +1,11 @@
+job: dtc-enrichment
+implementation: scala
+input_topics: [vehicle.telemetry.raw]
+output_topics: [dtc.events.v1]
+fields_read: [vin, seq, event_ts, ingest_ts, type, codes]
+fields_written: [vin_id, seq, event_ts, ingest_ts, code, system, severity]
+transformations:
+  vin: hmac
+  location: none
+retention_notes: >
+  Stateless; the lookup table is static reference data. Output retention 2 years (warranty claims).

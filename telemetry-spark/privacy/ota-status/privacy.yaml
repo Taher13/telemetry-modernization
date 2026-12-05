@@ -1,0 +1,12 @@
+job: ota-status
+implementation: scala
+input_topics: [vehicle.telemetry.raw]
+output_topics: [ota.status.v1]
+fields_read: [vin, seq, event_ts, ingest_ts, type, campaign_id, status, sw_version]
+fields_written: [vin_id, seq, event_ts, ingest_ts, campaign_id, status, sw_version]
+transformations:
+  vin: hmac        # raw | hmac
+  location: none   # none | raw | geohash5
+retention_notes: >
+  Stateless; the Spark checkpoint holds only Kafka offsets. Output retention follows the
+  ota.status.v1 topic config (30 days).

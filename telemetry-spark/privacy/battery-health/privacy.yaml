@@ -1,0 +1,12 @@
+job: battery-health
+implementation: scala
+input_topics: [vehicle.telemetry.raw]
+output_topics: [battery.health.v1]
+fields_read: [vin, seq, event_ts, type, soc_pct, cell_temp_min_c, cell_temp_max_c]
+fields_written: [vin_id, window_start, window_end, avg_cell_temp_c, min_cell_temp_c, max_cell_temp_c, soc_delta_pct, event_count]
+transformations:
+  vin: hmac
+  location: none
+retention_notes: >
+  The Spark state store (checkpoint) keeps open windows keyed by the RAW vin until the watermark
+  passes the window end (~15 minutes). Checkpoints are deleted with the job. Output retention 90 days.
