@@ -26,7 +26,7 @@ object JobConfig {
     }
     JobConfig(
       jobName = jobName,
-      bootstrap = env("KAFKA_BOOTSTRAP", "localhost:19092"),
+      bootstrap = env("KAFKA_BOOTSTRAP", "127.0.0.1:19092"),
       inputTopic = env("INPUT_TOPIC", "vehicle.telemetry.raw"),
       outputTopic = env("OUTPUT_TOPIC", defaultOutputTopic),
       checkpointDir = env("CHECKPOINT_DIR", s"/tmp/telemetry-checkpoints/$jobName"),

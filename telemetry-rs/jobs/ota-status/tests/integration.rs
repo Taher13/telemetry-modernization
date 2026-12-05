@@ -1,5 +1,5 @@
 //! End-to-end test against a real broker (`make up`, then `make rust-it`).
-//! Ignored by default because it needs Kafka at KAFKA_BOOTSTRAP (default localhost:19092).
+//! Ignored by default because it needs Kafka at KAFKA_BOOTSTRAP (default 127.0.0.1:19092).
 
 use std::collections::HashSet;
 use std::time::Duration;
@@ -18,7 +18,7 @@ use telemetry_common::vin::VinPseudonymiser;
 const KEY: &str = "integration-test-key";
 
 fn bootstrap() -> String {
-    std::env::var("KAFKA_BOOTSTRAP").unwrap_or_else(|_| "localhost:19092".into())
+    std::env::var("KAFKA_BOOTSTRAP").unwrap_or_else(|_| "127.0.0.1:19092".into())
 }
 
 async fn create_topics(names: &[&str]) {

@@ -58,7 +58,7 @@ impl JobConfig {
         let group_id = env_or("GROUP_ID", job_name);
         Ok(Self {
             job_name: job_name.to_string(),
-            bootstrap: env_or("KAFKA_BOOTSTRAP", "localhost:19092"),
+            bootstrap: env_or("KAFKA_BOOTSTRAP", "127.0.0.1:19092"),
             input_topic: env_or("INPUT_TOPIC", "vehicle.telemetry.raw"),
             output_topic: env_or("OUTPUT_TOPIC", default_output_topic),
             transactional_id: env_or("TRANSACTIONAL_ID", &format!("{group_id}-0")),

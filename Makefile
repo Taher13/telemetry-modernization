@@ -24,7 +24,7 @@ venv: .venv/.installed
 	.venv/bin/pip install -q -r tools/requirements.txt
 	touch $@
 
-up: ## start a single-node Redpanda broker (Kafka API on localhost:19092)
+up: ## start a single-node Redpanda broker (Kafka API on 127.0.0.1:19092)
 	docker compose up -d --wait
 
 down: ## stop the broker and delete its data

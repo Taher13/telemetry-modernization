@@ -80,7 +80,7 @@ make demo-check JOB=ota-status     # the full proof for one job (starts its own 
 
 | Target | What it does |
 |---|---|
-| `make up` / `make down` | start / stop (and wipe) a single-node Redpanda broker on `localhost:19092` |
+| `make up` / `make down` | start / stop (and wipe) a single-node Redpanda broker on `127.0.0.1:19092` |
 | `make data` / `make data-check` | regenerate the recording / fail if it differs from the committed one |
 | `make load` | produce the recording into `vehicle.telemetry.raw` |
 | `make build`, `make test`, `make lint` | builds; unit tests; rustfmt + clippy + helm lint |
