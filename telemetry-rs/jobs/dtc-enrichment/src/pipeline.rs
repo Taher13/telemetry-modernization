@@ -241,7 +241,7 @@ async fn next_batch(
             _ = shutdown.requested() => break,
             received = tokio::time::timeout_at(deadline, consumer.recv()) => match received {
                 Err(_elapsed) => break,
-                Ok(Ok(msg)) => batch.push(msg.detach()),
+                Ok(Ok(msg)) => push_message(&mut batch, msg.detach()),
                 Ok(Err(e)) => {
                     warn!(error = %e, "consumer error");
                     break;
@@ -250,6 +250,25 @@ async fn next_batch(
         }
     }
     batch
+}
+
+/// Adds `msg` to the batch. A partition re-read from an earlier offset (revoked and re-assigned to this
+/// instance mid-batch, so it resumed from the committed offset) replaces the batch's earlier copies of it,
+/// so no record is processed twice in one transaction.
+fn push_message(batch: &mut Vec<OwnedMessage>, msg: OwnedMessage) {
+    let rewound = batch.iter().any(|m| {
+        m.topic() == msg.topic() && m.partition() == msg.partition() && m.offset() >= msg.offset()
+    });
+    if rewound {
+        warn!(
+            topic = msg.topic(),
+            partition = msg.partition(),
+            offset = msg.offset(),
+            "partition re-read from an earlier offset, dropping its records from the batch"
+        );
+        batch.retain(|m| !(m.topic() == msg.topic() && m.partition() == msg.partition()));
+    }
+    batch.push(msg);
 }
 
 /// Offset to commit per partition: last consumed offset + 1.
@@ -322,6 +341,19 @@ mod tests {
     #[test]
     fn next_offsets_is_last_plus_one_per_partition() {
         let batch = vec![msg(0, 5), msg(1, 9), msg(0, 6), msg(1, 10)];
+        assert_eq!(next_offsets(&batch), HashMap::from([(0, 7), (1, 11)]));
+    }
+
+    #[test]
+    fn re_read_partition_replaces_its_earlier_records_in_the_batch() {
+        let mut batch = Vec::new();
+        for m in [msg(0, 5), msg(1, 9), msg(0, 6), msg(0, 7), msg(1, 10)] {
+            push_message(&mut batch, m);
+        }
+        push_message(&mut batch, msg(0, 5));
+        push_message(&mut batch, msg(0, 6));
+        let got: Vec<(i32, i64)> = batch.iter().map(|m| (m.partition(), m.offset())).collect();
+        assert_eq!(got, vec![(1, 9), (1, 10), (0, 5), (0, 6)]);
         assert_eq!(next_offsets(&batch), HashMap::from([(0, 7), (1, 11)]));
     }
 
