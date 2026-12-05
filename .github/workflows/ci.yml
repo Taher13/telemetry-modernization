@@ -141,7 +141,9 @@ jobs:
           status=0
           for job in $(echo "$JOBS" | jq -r '.[]'); do
             mkdir -p reports/$job
-            cp -r artifacts/reports-$job/parity reports/$job/ 2>/dev/null || true
+            # download-artifact extracts a lone matching artifact straight into artifacts/
+            src=artifacts/reports-$job; [ -d "$src" ] || src=artifacts
+            cp -r "$src/parity" reports/$job/ || true
             make privacy JOB=$job || status=1
             cat reports/$job/PRIVACY_DIFF.md >> "$GITHUB_STEP_SUMMARY"
           done
