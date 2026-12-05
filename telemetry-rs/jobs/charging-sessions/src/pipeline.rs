@@ -498,6 +498,17 @@ fn restore_state(cfg: &JobConfig, topic: &str) -> Result<Engine> {
         .set("enable.partition.eof", "true")
         .create()
         .context("creating state restore consumer")?;
+    let metadata = consumer
+        .fetch_metadata(Some(topic), CLIENT_TIMEOUT)
+        .context("fetching state topic metadata")?;
+    let partitions = metadata
+        .topics()
+        .iter()
+        .find(|t| t.name() == topic)
+        .map_or(0, |t| t.partitions().len());
+    if partitions != 1 {
+        bail!("state topic {topic} has {partitions} partitions; it must have exactly 1");
+    }
     let mut engine = Engine::default();
     let (lo, hi) = consumer.fetch_watermarks(topic, 0, CLIENT_TIMEOUT)?;
     if hi <= lo {
