@@ -263,6 +263,7 @@ async fn collect(
     let mut next: HashMap<i32, i64> = plan.iter().map(|(&p, &(from, _))| (p, from)).collect();
     let mut batch = Vec::new();
     let mut unassigned_since: Option<Instant> = None;
+    let mut last_check = Instant::now();
     let take = |m: OwnedMessage,
                 next: &mut HashMap<i32, i64>,
                 batch: &mut Vec<OwnedMessage>,
@@ -299,54 +300,63 @@ async fn collect(
         if pending.is_empty() {
             break;
         }
-        tokio::select! {
+        let timed_out = tokio::select! {
             biased;
             _ = shutdown.requested() => return Ok(None),
             received = tokio::time::timeout(cfg.batch_max_wait, consumer.recv()) => match received {
-                Ok(Ok(msg)) => take(msg.detach(), &mut next, &mut batch, buffered),
-                Ok(Err(e)) => warn!(error = %e, "consumer error"),
-                Err(_elapsed) => {
-                    let assigned = consumer.assignment().context("consumer assignment")?;
-                    let unassigned = pending
-                        .iter()
-                        .find(|&&p| assigned.find_partition(&cfg.input_topic, p).is_none());
-                    match unassigned {
-                        // Empty assignment: still joining or rebalancing.
-                        Some(_) if assigned.count() == 0 => unassigned_since = None,
-                        None => unassigned_since = None,
-                        Some(p) => {
-                            let since = *unassigned_since.get_or_insert_with(Instant::now);
-                            if since.elapsed() < UNASSIGNED_GRACE {
-                                warn!(partition = p, "planned partition not assigned yet, waiting for a rebalance");
-                            } else {
-                                bail!(
-                                "partition {p} of {} is assigned to another consumer in group {}; \
-                                 this stateful job must run as a single instance (replicas: 1)",
-                                cfg.input_topic,
-                                cfg.group_id
-                                );
-                            }
-                        }
-                    }
-                    // Offsets without a deliverable message (transaction markers, aborted records): the
-                    // consumer position moves past them without returning anything.
-                    if let Ok(positions) = consumer.position() {
-                        for p in pending {
-                            if let Some(Offset::Offset(o)) = positions
-                                .find_partition(&cfg.input_topic, p)
-                                .map(|e| e.offset())
-                            {
-                                // Also covers ranges removed by retention: the consumer resets to the earliest
-                                // retained offset and nothing in the range is left to read (Spark's
-                                // failOnDataLoss=false skips it too).
-                                if o >= plan[&p].1 {
-                                    next.insert(p, plan[&p].1);
-                                }
-                            }
-                        }
+                Ok(Ok(msg)) => {
+                    take(msg.detach(), &mut next, &mut batch, buffered);
+                    false
+                }
+                Ok(Err(e)) => {
+                    warn!(error = %e, "consumer error");
+                    false
+                }
+                Err(_elapsed) => true,
+            },
+        };
+        // Also check while other partitions keep delivering messages, not only when the consumer is idle.
+        if !timed_out && last_check.elapsed() < cfg.batch_max_wait {
+            continue;
+        }
+        last_check = Instant::now();
+        let assigned = consumer.assignment().context("consumer assignment")?;
+        let unassigned = pending
+            .iter()
+            .find(|&&p| assigned.find_partition(&cfg.input_topic, p).is_none());
+        match unassigned {
+            // Empty assignment: still joining or rebalancing.
+            Some(_) if assigned.count() == 0 => unassigned_since = None,
+            None => unassigned_since = None,
+            Some(p) => {
+                let since = *unassigned_since.get_or_insert_with(Instant::now);
+                if since.elapsed() >= UNASSIGNED_GRACE {
+                    bail!(
+                        "partition {p} of {} is assigned to another consumer in group {}; \
+                         this stateful job must run as a single instance (replicas: 1)",
+                        cfg.input_topic,
+                        cfg.group_id
+                    );
+                }
+                warn!(partition = p, "planned partition not assigned yet");
+            }
+        }
+        // Offsets without a deliverable message (transaction markers, aborted records): the consumer
+        // position moves past them without returning anything.
+        if let Ok(positions) = consumer.position() {
+            for p in pending {
+                if let Some(Offset::Offset(o)) = positions
+                    .find_partition(&cfg.input_topic, p)
+                    .map(|e| e.offset())
+                {
+                    // Also covers ranges removed by retention: the consumer resets to the earliest
+                    // retained offset and nothing in the range is left to read (Spark's
+                    // failOnDataLoss=false skips it too).
+                    if o >= plan[&p].1 {
+                        next.insert(p, plan[&p].1);
                     }
                 }
-            },
+            }
         }
     }
     batch.sort_by_key(|m| (m.partition(), m.offset()));
