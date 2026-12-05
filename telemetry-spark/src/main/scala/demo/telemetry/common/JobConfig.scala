@@ -33,7 +33,7 @@ object JobConfig {
       trigger = trigger,
       // Small micro-batches keep the global watermark advancing during a replay. Without a limit,
       // AvailableNow would read the whole topic in one batch and no event would ever count as late.
-      maxOffsetsPerTrigger = env("MAX_OFFSETS_PER_TRIGGER", "2000").toLong,
+      maxOffsetsPerTrigger = env("MAX_OFFSETS_PER_TRIGGER", "1000").toLong,
       vinHmacKey = sys.env.getOrElse("VIN_HMAC_KEY", sys.error("VIN_HMAC_KEY must be set (see .env.example)"))
     )
   }

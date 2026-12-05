@@ -115,7 +115,10 @@ boundary fell, which depends on `maxOffsetsPerTrigger`, partition assignment and
 events cannot be made deterministic. The generator therefore injects only events that are unambiguous: at
 most 2 minutes behind (always kept) or at least 30 minutes behind (always dropped by the windowed and
 de-duplicating jobs), and asserts that nothing lands between 2 and 30 minutes, in particular nothing in the
-8-12 minute zone around the 10-minute watermark. Real traffic does have such events; a production cutover
+8-12 minute zone around the 10-minute watermark. "At least 30 minutes behind" only means "always dropped" while a
+micro-batch spans less than ~20 minutes of event time, so the Spark jobs default to `MAX_OFFSETS_PER_TRIGGER=1000`
+(~7 simulated minutes per batch over 4 partitions): with 1000 all 136 late battery events are dropped, with 2000
+two of them are counted, with 4000 forty-four are. Real traffic does have such events; a production cutover
 relies on the shadow-mode comparator for them, not on the replay.
 
 ## CI
