@@ -60,7 +60,7 @@ pub async fn run(cfg: &JobConfig, mut shutdown: Shutdown) -> Result<RunStats> {
 
     // Replay mode: remember where the input ends now, stop once it is all committed.
     let drain_target = if cfg.until_drained {
-        Some(kafka::end_offsets(&consumer, &cfg.input_topic)?)
+        Some(drain_target(&consumer, &cfg.input_topic)?)
     } else {
         None
     };
@@ -269,6 +269,21 @@ fn push_message(batch: &mut Vec<OwnedMessage>, msg: OwnedMessage) {
         batch.retain(|m| !(m.topic() == msg.topic() && m.partition() == msg.partition()));
     }
     batch.push(msg);
+}
+
+/// End offsets to replay up to. A partition with no readable records (empty, or emptied by retention) has
+/// nothing to commit, so it gets target 0 and does not block draining.
+fn drain_target(consumer: &StreamConsumer, topic: &str) -> Result<HashMap<i32, i64>> {
+    let mut ends = kafka::end_offsets(consumer, topic)?;
+    for (&partition, end) in ends.iter_mut() {
+        let (low, _) = consumer
+            .fetch_watermarks(topic, partition, CLIENT_TIMEOUT)
+            .with_context(|| format!("watermarks {topic}/{partition}"))?;
+        if low >= *end {
+            *end = 0;
+        }
+    }
+    Ok(ends)
 }
 
 /// Offset to commit per partition: last consumed offset + 1.
