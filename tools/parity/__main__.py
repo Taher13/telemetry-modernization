@@ -12,7 +12,7 @@ import time
 from collections import Counter
 
 from tools.common import (
-    MANIFEST, RECORDED, RUN_DIR, canonical, consume_all, create_topics, fresh_broker, get_job, load_env,
+    MANIFEST, RECORDED, RUN_DIR, canonical, consume_all, create_topics, fresh_broker, get_job, input_topic, load_env,
     load_recorded, normalise, read_manifest, run_rust, run_spark, topic_message_count, vin_id, write_jsonl,
     write_result,
 )
@@ -95,7 +95,7 @@ def main() -> int:
     shadow = f"{job.output_topic}.shadow"
     create_topics([job.output_topic, shadow])
     loaded = load_recorded()
-    input_count = topic_message_count(manifest["topic"])
+    input_count = topic_message_count(input_topic())
     if input_count != manifest["total_events"]:
         raise SystemExit(f"loaded {input_count} events, manifest says {manifest['total_events']}")
 
