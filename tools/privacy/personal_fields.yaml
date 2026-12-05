@@ -1,0 +1,14 @@
+# Fields that carry personal data (directly or as a stable pseudonym). Adding any of these to a job's
+# fields_read or fields_written in a port fails the privacy check until a human approves the manifest change.
+personal_fields:
+  vin: raw vehicle identification number (directly identifying)
+  vin_id: HMAC pseudonym of the VIN (personal data under GDPR, linkable across topics)
+  lat: precise latitude
+  lon: precise longitude
+  latitude: precise latitude
+  longitude: precise longitude
+  location: any location value
+  geohash: location cell
+  geohash5: ~5 km location cell
+  ip: network address
+  driver_id: driver identifier

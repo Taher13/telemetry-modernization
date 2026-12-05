@@ -1,0 +1,6 @@
+apiVersion: v2
+name: telemetry-job
+description: One ported Rust telemetry job (fictional demo). Supports shadow mode, comparator sidecar, cutover and rollback flags.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

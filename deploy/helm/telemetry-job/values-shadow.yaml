@@ -1,0 +1,15 @@
+# Shadow rollout of the Rust ota-status port: writes ota.status.v1.shadow, compared live against Spark.
+job: ota-status
+kafka:
+  outputTopic: ota.status.v1
+  shadowSuffix: .shadow
+shadow:
+  enabled: true
+comparator:
+  enabled: true
+  windowMinutes: 15
+  maxDiffRatio: 0.0
+cutover:
+  enabled: false
+rollback:
+  enabled: false

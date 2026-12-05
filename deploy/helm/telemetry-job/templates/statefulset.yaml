@@ -1,0 +1,75 @@
+{{- if and .Values.cutover.enabled .Values.shadow.enabled (not .Values.rollback.enabled) }}
+{{- fail "cutover.enabled requires shadow.enabled=false (the Rust job cannot be primary and shadow at once)" }}
+{{- end }}
+# StatefulSet so each replica has a stable name, used as its Kafka transactional.id: a restarted pod fences
+# its previous incarnation instead of running beside it.
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ include "telemetry-job.name" . }}
+  labels:
+    {{- include "telemetry-job.labels" . | nindent 4 }}
+  annotations:
+    telemetry.example.invalid/output-topic: {{ include "telemetry-job.outputTopic" . | quote }}
+    telemetry.example.invalid/role: {{ if include "telemetry-job.isPrimary" . }}primary{{ else }}shadow{{ end }}
+spec:
+  serviceName: {{ include "telemetry-job.name" . }}
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "telemetry-job.name" . }}
+  template:
+    metadata:
+      labels:
+        {{- include "telemetry-job.labels" . | nindent 8 }}
+    spec:
+      terminationGracePeriodSeconds: 30   # SIGTERM -> current transaction finishes or aborts
+      containers:
+        - name: job
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args: ["{{ .Values.job }}"]
+          env:
+            - name: KAFKA_BOOTSTRAP
+              value: {{ .Values.kafka.bootstrap | quote }}
+            - name: INPUT_TOPIC
+              value: {{ .Values.kafka.inputTopic | quote }}
+            - name: OUTPUT_TOPIC
+              value: {{ include "telemetry-job.outputTopic" . | quote }}
+            - name: GROUP_ID
+              value: {{ printf "%s-rs%s" .Values.job (ternary "" "-shadow" (eq (include "telemetry-job.isPrimary" .) "true")) | quote }}
+            - name: TRANSACTIONAL_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: RUN_MODE
+              value: service
+            - name: VIN_HMAC_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.vinHmacKey.secretName }}
+                  key: {{ .Values.vinHmacKey.secretKey }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+        {{- if .Values.comparator.enabled }}
+        - name: comparator
+          image: "{{ .Values.comparator.image.repository }}:{{ .Values.comparator.image.tag }}"
+          env:
+            - name: KAFKA_BOOTSTRAP
+              value: {{ .Values.kafka.bootstrap | quote }}
+            - name: EXPECTED_TOPIC
+              value: {{ .Values.kafka.outputTopic | quote }}
+            - name: ACTUAL_TOPIC
+              value: {{ printf "%s%s" .Values.kafka.outputTopic .Values.kafka.shadowSuffix | quote }}
+            - name: ISOLATION_LEVEL
+              value: read_committed
+            - name: WINDOW_MINUTES
+              value: {{ .Values.comparator.windowMinutes | quote }}
+            - name: MAX_DIFF_RATIO
+              value: {{ .Values.comparator.maxDiffRatio | quote }}
+            - name: REPORT_TOPIC
+              value: {{ .Values.comparator.reportTopic | quote }}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 128Mi}
+        {{- end }}
