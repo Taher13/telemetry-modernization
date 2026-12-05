@@ -1,0 +1,6222 @@
+{
+  "description": "Fictional, synthetic vehicle telemetry. Not real data.",
+  "seed": 20260115,
+  "topic": "vehicle.telemetry.raw",
+  "vin_count": 200,
+  "total_events": 50190,
+  "events_excluding_sentinel": 50189,
+  "events_by_type": {
+    "battery": 36960,
+    "charging": 9605,
+    "dtc": 2467,
+    "ota": 1157
+  },
+  "simulated_start_ms": 1768435200000,
+  "simulated_duration_ms": 21600000,
+  "sentinel": {
+    "vin": "ZZZ00000000000000",
+    "event_ts": 1771027200000,
+    "type": "battery"
+  },
+  "edge_case_counts": {
+    "out_of_order": 312,
+    "duplicates": 733,
+    "late": 191
+  },
+  "lateness_vs_max_event_time_seen": {
+    "in_order": 23800,
+    "behind_le_2min": 26198,
+    "behind_2_to_30min": 0,
+    "behind_ge_30min": 191
+  },
+  "ambiguous_zone_8_to_12_min_events": 0,
+  "edge_cases": {
+    "out_of_order": [
+      {
+        "vin": "ZZZBVXNG1KL6ZYGDM",
+        "seq": 1,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ043GMH8T4T6WZ0",
+        "seq": 1,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ88W5WZ7CU7AARJ",
+        "seq": 2,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZDKRAJ213Z6RSYC",
+        "seq": 3,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZRG4DC1EF30U9H0",
+        "seq": 3,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBS6LCK4GJ4MVT0",
+        "seq": 6,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZR52EW2LWLUZ6LT",
+        "seq": 5,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSSR0CDVLXEV7MB",
+        "seq": 7,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZR9RL6P6YTHEK2H",
+        "seq": 8,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZR9RL6P6YTHEK2H",
+        "seq": 10,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMMT7C0MVSD917Z",
+        "seq": 11,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZR52EW2LWLUZ6LT",
+        "seq": 10,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZW4FDKKXANR5J7T",
+        "seq": 10,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ043GMH8T4T6WZ0",
+        "seq": 12,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPLR1LY5U2LNF6X",
+        "seq": 11,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2DWH2MU74N15NG",
+        "seq": 13,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZR52EW2LWLUZ6LT",
+        "seq": 13,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZX03GK0YU60D2WT",
+        "seq": 14,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ6VSE4E3JEF89RB",
+        "seq": 16,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZWSMFTV4C9DWNW5",
+        "seq": 14,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZH8FSW4HR61FJFL",
+        "seq": 18,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZHU9WY80TGXYTV3",
+        "seq": 16,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZHTVV4NY27HXVJ0",
+        "seq": 17,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ8LJ9T7KL1DTJKR",
+        "seq": 19,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ6AAD3AA1BDGU1W",
+        "seq": 19,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ20PG4T22YDHZ4E",
+        "seq": 22,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZRX0N474U83A8KS",
+        "seq": 22,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5GLJLAC2PY1DSX",
+        "seq": 23,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZV6W7D85X1FEXUJ",
+        "seq": 23,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZX03GK0YU60D2WT",
+        "seq": 26,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZHLYZVNFK272MH8",
+        "seq": 27,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCJRST1YVG08FX4",
+        "seq": 28,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZY1YC737SWABBCV",
+        "seq": 29,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZR38XK71D34SHP4",
+        "seq": 30,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZXFTHAGYHWM8DTM",
+        "seq": 29,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZB76KSBB0RUBH5D",
+        "seq": 30,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ0L7RZSNV37XNCH",
+        "seq": 31,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ1064E10BM0YZYL",
+        "seq": 34,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZJ435NP4TV2EVKS",
+        "seq": 32,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ2XJ1VJXWRX9U3J",
+        "seq": 34,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZZ1MXZG0PV5M5TC",
+        "seq": 34,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ150B007VREGF04",
+        "seq": 36,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ14E2V97NY0NELP",
+        "seq": 36,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ70MCWMGM8US0KX",
+        "seq": 40,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCAJ69VVA1DVW3L",
+        "seq": 40,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ37GH6MX9PLGH8M",
+        "seq": 39,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9B4BZLSPBTWR9W",
+        "seq": 43,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ9205CGMW2MVVSM",
+        "seq": 41,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSSR0CDVLXEV7MB",
+        "seq": 42,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVW0KLA5C5CJVMD",
+        "seq": 41,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZD66L71X2XPBMVU",
+        "seq": 44,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSC524FC79DBCFX",
+        "seq": 44,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ8LJ9T7KL1DTJKR",
+        "seq": 46,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZUPSHFAS8YC7PVW",
+        "seq": 47,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2DJ8C819FZA3LL",
+        "seq": 48,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZG5SD3BLWKFU421",
+        "seq": 48,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ5UJYXPCLXGBNE2",
+        "seq": 50,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGZLFGXT4RXBPKL",
+        "seq": 50,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZAD7XM49BAJ1BDD",
+        "seq": 51,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZTD5NF7BNF7L385",
+        "seq": 49,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCA2WW7PUPR6WJK",
+        "seq": 54,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZDL4VG8Y8ZHCWFF",
+        "seq": 57,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ6VSE4E3JEF89RB",
+        "seq": 57,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZNEBNHAR83CLGJT",
+        "seq": 56,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZD4XG73TM680HZY",
+        "seq": 59,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ296NWLZ1Z9HW3W",
+        "seq": 59,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ9XXDCVBV35N70K",
+        "seq": 58,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZPMRFJKSDMJHGK0",
+        "seq": 60,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZH8NJZBMW4GVG7K",
+        "seq": 62,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZC95ZJV3SFCGZSA",
+        "seq": 62,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZG55WXDFUF1Z9UB",
+        "seq": 63,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ8VSW14J9SLSNS8",
+        "seq": 62,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZPMRFJKSDMJHGK0",
+        "seq": 63,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2V0E7HNDXXYFBF",
+        "seq": 62,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFKT1NC726CR4DV",
+        "seq": 63,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZKLEG5M39APUXFX",
+        "seq": 66,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZUPSHFAS8YC7PVW",
+        "seq": 68,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZRG4DC1EF30U9H0",
+        "seq": 68,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBW966JBAJXX3ER",
+        "seq": 69,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZYK1E8A2UU5PT6X",
+        "seq": 68,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZSLLLSG6VUKUSBH",
+        "seq": 69,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ2BZ40XDY2V9L6H",
+        "seq": 71,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZU8MEZASYWJX2MZ",
+        "seq": 71,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZDKRAJ213Z6RSYC",
+        "seq": 71,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKYCJ18MB5RCRCN",
+        "seq": 71,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZG55WXDFUF1Z9UB",
+        "seq": 72,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ6VSE4E3JEF89RB",
+        "seq": 74,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ20PG4T22YDHZ4E",
+        "seq": 76,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ9B4BZLSPBTWR9W",
+        "seq": 79,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZE4KXW8S3T9YY4P",
+        "seq": 76,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZNU8VRZAPRMGCB0",
+        "seq": 75,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZGR6943HW1ZZ47U",
+        "seq": 76,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ0VPWZHKZMHGYVN",
+        "seq": 77,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZHXNNJCC7RJK546",
+        "seq": 85,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZK18RE0Z57CG4D3",
+        "seq": 81,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZR52EW2LWLUZ6LT",
+        "seq": 79,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKEW5HBX52VZRNJ",
+        "seq": 82,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9FV17MKD7NDHA9",
+        "seq": 57,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZJ435NP4TV2EVKS",
+        "seq": 83,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZW4FDKKXANR5J7T",
+        "seq": 83,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMM3WXPVGGMYSFB",
+        "seq": 82,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZLAU06H68CGL0NZ",
+        "seq": 89,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCHYYYSC68A6LYT",
+        "seq": 83,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFUXMBR68ZG9LFB",
+        "seq": 88,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZR52EW2LWLUZ6LT",
+        "seq": 86,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ9XXDCVBV35N70K",
+        "seq": 92,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ7XWWVHXMAX94ZB",
+        "seq": 91,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ9FV17MKD7NDHA9",
+        "seq": 68,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZYN9666XU913KFB",
+        "seq": 93,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKP48ASPLR9043F",
+        "seq": 94,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5DXRUBL5P1BCMB",
+        "seq": 97,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ3W8W5DYCDU2R2X",
+        "seq": 68,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ296NWLZ1Z9HW3W",
+        "seq": 98,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZP9JAD0EG26VB3P",
+        "seq": 96,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZTL56EVTPE6DFT9",
+        "seq": 101,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ0VPWZHKZMHGYVN",
+        "seq": 100,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZXFV6CFE1PLKJW5",
+        "seq": 105,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSXK0HEVNTNKFHH",
+        "seq": 104,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZE4KXW8S3T9YY4P",
+        "seq": 105,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZYMV8LCTY34XHXN",
+        "seq": 107,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ615NXTCHAS7YM9",
+        "seq": 105,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZR9RL6P6YTHEK2H",
+        "seq": 107,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZC95ZJV3SFCGZSA",
+        "seq": 107,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZU9LY4HL77EFMPF",
+        "seq": 107,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZ2DWH2MU74N15NG",
+        "seq": 108,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZV6W7D85X1FEXUJ",
+        "seq": 112,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZAA89T41HH3MMCS",
+        "seq": 118,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZNU8VRZAPRMGCB0",
+        "seq": 113,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZG76RNXFFHJBJC5",
+        "seq": 117,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ0L7RZSNV37XNCH",
+        "seq": 90,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPALH2XT5SB2KY4",
+        "seq": 119,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9FV17MKD7NDHA9",
+        "seq": 92,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ1E8M2GK17XFSAN",
+        "seq": 118,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ615NXTCHAS7YM9",
+        "seq": 116,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZWSMFTV4C9DWNW5",
+        "seq": 116,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZWZVWT44YVX6UR9",
+        "seq": 92,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZK18RE0Z57CG4D3",
+        "seq": 122,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ6FYWBNWD62CW5Y",
+        "seq": 125,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZTD5NF7BNF7L385",
+        "seq": 119,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9XXDCVBV35N70K",
+        "seq": 122,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGHMJHCGY67S7UE",
+        "seq": 126,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZFXBMM94H84BM5P",
+        "seq": 125,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZU8MEZASYWJX2MZ",
+        "seq": 126,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ6AAD3AA1BDGU1W",
+        "seq": 128,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZK18RE0Z57CG4D3",
+        "seq": 130,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZFT96DH4URHWSGK",
+        "seq": 126,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFKT1NC726CR4DV",
+        "seq": 126,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBVXNG1KL6ZYGDM",
+        "seq": 129,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZY1YC737SWABBCV",
+        "seq": 130,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZWVUD7YLM4AV01Y",
+        "seq": 104,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSC524FC79DBCFX",
+        "seq": 133,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZUNZ5069VMDD0AG",
+        "seq": 135,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZPLR1LY5U2LNF6X",
+        "seq": 131,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZD66L71X2XPBMVU",
+        "seq": 135,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZW4FDKKXANR5J7T",
+        "seq": 135,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZRX0N474U83A8KS",
+        "seq": 136,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZYK1E8A2UU5PT6X",
+        "seq": 137,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMM3WXPVGGMYSFB",
+        "seq": 133,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ1MGUSYMNKNJT01",
+        "seq": 138,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFT96DH4URHWSGK",
+        "seq": 135,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZDL4VG8Y8ZHCWFF",
+        "seq": 138,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZU9LY4HL77EFMPF",
+        "seq": 137,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZD66L71X2XPBMVU",
+        "seq": 138,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZL89MZS4N38XZFZ",
+        "seq": 107,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZXFTHAGYHWM8DTM",
+        "seq": 139,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ5CXKG9BX4W687Z",
+        "seq": 142,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZRX0N474U83A8KS",
+        "seq": 141,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZBVXNG1KL6ZYGDM",
+        "seq": 141,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZNMPGECD99HBDK6",
+        "seq": 142,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZWZVWT44YVX6UR9",
+        "seq": 115,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZHTVV4NY27HXVJ0",
+        "seq": 114,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZLAU06H68CGL0NZ",
+        "seq": 146,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZNMPGECD99HBDK6",
+        "seq": 145,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ1064E10BM0YZYL",
+        "seq": 148,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZU0AP4935BHKNFH",
+        "seq": 144,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVCKW3ATU4UYD9Y",
+        "seq": 149,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZXCR5LM5787CRAX",
+        "seq": 151,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5CXKG9BX4W687Z",
+        "seq": 148,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBW966JBAJXX3ER",
+        "seq": 146,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZNMPGECD99HBDK6",
+        "seq": 150,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZP9JAD0EG26VB3P",
+        "seq": 149,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ1355BSL7VG9J8K",
+        "seq": 150,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZXFV6CFE1PLKJW5",
+        "seq": 151,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5J33GE96CDFSEE",
+        "seq": 128,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPALH2XT5SB2KY4",
+        "seq": 157,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZV6W7D85X1FEXUJ",
+        "seq": 155,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZKEW5HBX52VZRNJ",
+        "seq": 155,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ1MGUSYMNKNJT01",
+        "seq": 154,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZH8FSW4HR61FJFL",
+        "seq": 156,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ5DXRUBL5P1BCMB",
+        "seq": 159,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVW0KLA5C5CJVMD",
+        "seq": 155,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZTMP36X5702D6VL",
+        "seq": 159,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMHP6ZG4F12CFEC",
+        "seq": 161,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMMT7C0MVSD917Z",
+        "seq": 133,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZH8FSW4HR61FJFL",
+        "seq": 161,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZXCR5LM5787CRAX",
+        "seq": 166,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ0VPWZHKZMHGYVN",
+        "seq": 164,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ2ACSV3V0NMNU2S",
+        "seq": 168,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZE4KXW8S3T9YY4P",
+        "seq": 169,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZZL7XFX5DWPA8YH",
+        "seq": 140,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBVXNG1KL6ZYGDM",
+        "seq": 168,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZZ3KNKZV7PFJNJA",
+        "seq": 170,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZBW966JBAJXX3ER",
+        "seq": 170,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKRDUZA0PP7BUEX",
+        "seq": 171,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPLR1LY5U2LNF6X",
+        "seq": 174,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZLNUA86PWBE6AJ8",
+        "seq": 174,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ14E2V97NY0NELP",
+        "seq": 147,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCHNRZLEMUAM3XX",
+        "seq": 175,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZH8NJZBMW4GVG7K",
+        "seq": 182,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZG76RNXFFHJBJC5",
+        "seq": 181,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZU4ABYPKS2AZELY",
+        "seq": 181,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVDFYZD088NHJN5",
+        "seq": 184,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ67FWF2F0P6VFBX",
+        "seq": 182,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMWSN4GYX8ZW5VN",
+        "seq": 180,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFF9NYV1K4H6LSS",
+        "seq": 182,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZNMPGECD99HBDK6",
+        "seq": 185,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ2ANMTS60F1YP5Z",
+        "seq": 183,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZLK7A7FFEAYNSSA",
+        "seq": 157,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ0CXDZNP7MNH6ZF",
+        "seq": 187,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSC524FC79DBCFX",
+        "seq": 187,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ61XB8KG4H4EVL0",
+        "seq": 187,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZKJ3ASJCA7PWM4G",
+        "seq": 186,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9205CGMW2MVVSM",
+        "seq": 187,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZDUS2E6A1V3KV1K",
+        "seq": 188,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZUNZ5069VMDD0AG",
+        "seq": 190,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2DJ8C819FZA3LL",
+        "seq": 191,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZV6W7D85X1FEXUJ",
+        "seq": 191,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ7ET1UBW63VP4XV",
+        "seq": 189,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZHTVV4NY27HXVJ0",
+        "seq": 160,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ615NXTCHAS7YM9",
+        "seq": 190,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ2DWH2MU74N15NG",
+        "seq": 190,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ54BM4ALSMN0P5V",
+        "seq": 190,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2XJ1VJXWRX9U3J",
+        "seq": 195,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZHTVV4NY27HXVJ0",
+        "seq": 165,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZTMP36X5702D6VL",
+        "seq": 198,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2BZ40XDY2V9L6H",
+        "seq": 194,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9F3FLT04AYVRGC",
+        "seq": 198,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZD4XG73TM680HZY",
+        "seq": 196,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZZLH3ADFF7EF5WK",
+        "seq": 197,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZL89MZS4N38XZFZ",
+        "seq": 167,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZLBR0FNS7TRA74F",
+        "seq": 199,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZDL4VG8Y8ZHCWFF",
+        "seq": 206,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZZ3KNKZV7PFJNJA",
+        "seq": 206,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZH09M7G91WA19CF",
+        "seq": 207,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZSC524FC79DBCFX",
+        "seq": 208,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZNJ5JLGHPPC8RSF",
+        "seq": 207,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ8VSW14J9SLSNS8",
+        "seq": 207,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZD8GZSDMKF45GRC",
+        "seq": 206,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ7G69P7KMAB58WZ",
+        "seq": 205,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZG55WXDFUF1Z9UB",
+        "seq": 210,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5E8WNHNHYS212V",
+        "seq": 181,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ1E8M2GK17XFSAN",
+        "seq": 209,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZR9RL6P6YTHEK2H",
+        "seq": 213,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ293U0J0ZWN6SF6",
+        "seq": 214,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPLR1LY5U2LNF6X",
+        "seq": 213,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFF9NYV1K4H6LSS",
+        "seq": 211,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZDL4VG8Y8ZHCWFF",
+        "seq": 213,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5E8WNHNHYS212V",
+        "seq": 185,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZZLH3ADFF7EF5WK",
+        "seq": 213,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZZ3KNKZV7PFJNJA",
+        "seq": 213,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKRDUZA0PP7BUEX",
+        "seq": 212,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ0VPWZHKZMHGYVN",
+        "seq": 214,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ1MGUSYMNKNJT01",
+        "seq": 217,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZLBR0FNS7TRA74F",
+        "seq": 215,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ615NXTCHAS7YM9",
+        "seq": 215,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPEBFNSB46BL3KD",
+        "seq": 192,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZUPSHFAS8YC7PVW",
+        "seq": 221,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZ9XXDCVBV35N70K",
+        "seq": 222,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ14E2V97NY0NELP",
+        "seq": 189,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZV6W7D85X1FEXUJ",
+        "seq": 225,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZR9RL6P6YTHEK2H",
+        "seq": 225,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ54BM4ALSMN0P5V",
+        "seq": 221,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZMT4MS4AZHB9ZS7",
+        "seq": 220,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZFKT1NC726CR4DV",
+        "seq": 221,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCHNRZLEMUAM3XX",
+        "seq": 222,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZDL4VG8Y8ZHCWFF",
+        "seq": 226,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZV8K6Y5NPDA4VJR",
+        "seq": 223,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZG5SD3BLWKFU421",
+        "seq": 225,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBW966JBAJXX3ER",
+        "seq": 229,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZLK7A7FFEAYNSSA",
+        "seq": 201,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZFUXMBR68ZG9LFB",
+        "seq": 228,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZG76RNXFFHJBJC5",
+        "seq": 233,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZZ1MXZG0PV5M5TC",
+        "seq": 231,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ7G69P7KMAB58WZ",
+        "seq": 229,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZHXNNJCC7RJK546",
+        "seq": 238,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZD8GZSDMKF45GRC",
+        "seq": 232,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZ9F3FLT04AYVRGC",
+        "seq": 235,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZSXK0HEVNTNKFHH",
+        "seq": 239,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZUNZ5069VMDD0AG",
+        "seq": 239,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZE28K5S6ME3GKTL",
+        "seq": 235,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPEBFNSB46BL3KD",
+        "seq": 212,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZEVBLG61NASG2E6",
+        "seq": 238,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ0L7RZSNV37XNCH",
+        "seq": 207,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMM3WXPVGGMYSFB",
+        "seq": 231,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ61XB8KG4H4EVL0",
+        "seq": 245,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZWVUD7YLM4AV01Y",
+        "seq": 218,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZU4ABYPKS2AZELY",
+        "seq": 243,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGZLFGXT4RXBPKL",
+        "seq": 247,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZTD5NF7BNF7L385",
+        "seq": 240,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZPWFEN6UT9W3E34",
+        "seq": 216,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZSXK0HEVNTNKFHH",
+        "seq": 250,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ0VPWZHKZMHGYVN",
+        "seq": 247,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZH09M7G91WA19CF",
+        "seq": 248,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKEW5HBX52VZRNJ",
+        "seq": 249,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZXFV6CFE1PLKJW5",
+        "seq": 249,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSU4KWLPMB3JZLD",
+        "seq": 250,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMWSN4GYX8ZW5VN",
+        "seq": 249,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZAA89T41HH3MMCS",
+        "seq": 250,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZLK7A7FFEAYNSSA",
+        "seq": 223,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZZ3KNKZV7PFJNJA",
+        "seq": 252,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZB76KSBB0RUBH5D",
+        "seq": 253,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZNMPGECD99HBDK6",
+        "seq": 253,
+        "type": "battery"
+      }
+    ],
+    "duplicates": [
+      {
+        "vin": "ZZZ6FYWBNWD62CW5Y",
+        "seq": 1,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9XXDCVBV35N70K",
+        "seq": 1,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBBNVC6RE7ZUNSD",
+        "seq": 1,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZL592FUMJ1BVE76",
+        "seq": 2,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ296NWLZ1Z9HW3W",
+        "seq": 2,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5E8WNHNHYS212V",
+        "seq": 2,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKJ3ASJCA7PWM4G",
+        "seq": 2,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMWSN4GYX8ZW5VN",
+        "seq": 3,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZATT7HCWUL1BHWJ",
+        "seq": 3,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZZ1MXZG0PV5M5TC",
+        "seq": 4,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZNEBNHAR83CLGJT",
+        "seq": 4,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2BZ40XDY2V9L6H",
+        "seq": 6,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ1064E10BM0YZYL",
+        "seq": 6,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFCWZMJ7PSXVYUJ",
+        "seq": 6,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZWZVWT44YVX6UR9",
+        "seq": 7,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZK81Y196306J8BP",
+        "seq": 6,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKY1YACGDS8V4BZ",
+        "seq": 7,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZX8XH9MNX5NCLW6",
+        "seq": 6,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFF9NYV1K4H6LSS",
+        "seq": 8,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9FV17MKD7NDHA9",
+        "seq": 8,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZU9LY4HL77EFMPF",
+        "seq": 9,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSSR0CDVLXEV7MB",
+        "seq": 8,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZYK1E8A2UU5PT6X",
+        "seq": 9,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKRDUZA0PP7BUEX",
+        "seq": 9,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGL16AS52M0MPC7",
+        "seq": 10,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKP48ASPLR9043F",
+        "seq": 9,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZD4XG73TM680HZY",
+        "seq": 10,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ043GMH8T4T6WZ0",
+        "seq": 11,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZNEBNHAR83CLGJT",
+        "seq": 10,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5DXRUBL5P1BCMB",
+        "seq": 12,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ54BM4ALSMN0P5V",
+        "seq": 11,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZJMMBJW9LUC8527",
+        "seq": 11,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZD79LVHY6EHZ5EM",
+        "seq": 12,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZTL56EVTPE6DFT9",
+        "seq": 13,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ47UZWEH17K08HK",
+        "seq": 13,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZG5SD3BLWKFU421",
+        "seq": 14,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMMT7C0MVSD917Z",
+        "seq": 15,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZX03GK0YU60D2WT",
+        "seq": 13,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZXCR5LM5787CRAX",
+        "seq": 13,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ1064E10BM0YZYL",
+        "seq": 15,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZYMV8LCTY34XHXN",
+        "seq": 14,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFT96DH4URHWSGK",
+        "seq": 13,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZGN8RY1AGXM84HT",
+        "seq": 14,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZTMP36X5702D6VL",
+        "seq": 13,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ8SZDL8J4323U2P",
+        "seq": 14,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZRX0N474U83A8KS",
+        "seq": 15,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKYCJ18MB5RCRCN",
+        "seq": 15,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZNWY3JNFPUXGFJB",
+        "seq": 14,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ3PMN09MFBUV1WL",
+        "seq": 15,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZYK1E8A2UU5PT6X",
+        "seq": 17,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZATT7HCWUL1BHWJ",
+        "seq": 15,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZG5SD3BLWKFU421",
+        "seq": 18,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZR52EW2LWLUZ6LT",
+        "seq": 17,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ37GH6MX9PLGH8M",
+        "seq": 17,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFF9NYV1K4H6LSS",
+        "seq": 19,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZDKRAJ213Z6RSYC",
+        "seq": 19,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZDL4VG8Y8ZHCWFF",
+        "seq": 20,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGZLFGXT4RXBPKL",
+        "seq": 20,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZEXBX9GPJXX3AVT",
+        "seq": 18,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZAA89T41HH3MMCS",
+        "seq": 22,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZJMMBJW9LUC8527",
+        "seq": 21,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPALH2XT5SB2KY4",
+        "seq": 21,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ88W5WZ7CU7AARJ",
+        "seq": 22,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZWVUD7YLM4AV01Y",
+        "seq": 22,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZUNZ5069VMDD0AG",
+        "seq": 24,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZVDFYZD088NHJN5",
+        "seq": 23,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9F3FLT04AYVRGC",
+        "seq": 23,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZLBR0FNS7TRA74F",
+        "seq": 24,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZG5SD3BLWKFU421",
+        "seq": 24,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ1SWJW0X61RR3BC",
+        "seq": 24,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZMT4MS4AZHB9ZS7",
+        "seq": 24,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ296NWLZ1Z9HW3W",
+        "seq": 26,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCJRST1YVG08FX4",
+        "seq": 25,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ1355BSL7VG9J8K",
+        "seq": 26,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZMWSN4GYX8ZW5VN",
+        "seq": 25,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZS2SVMMSE2G3N2G",
+        "seq": 24,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZWVUD7YLM4AV01Y",
+        "seq": 25,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGN8RY1AGXM84HT",
+        "seq": 27,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGEN4YD9D7J0XY0",
+        "seq": 28,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ61XB8KG4H4EVL0",
+        "seq": 29,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ293U0J0ZWN6SF6",
+        "seq": 28,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZX03GK0YU60D2WT",
+        "seq": 28,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZTCGDX21Z6FTY4P",
+        "seq": 29,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZ987XR0XLZ29V8Y",
+        "seq": 29,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZPLR1LY5U2LNF6X",
+        "seq": 28,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ150B007VREGF04",
+        "seq": 30,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ8SZDL8J4323U2P",
+        "seq": 30,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ54BM4ALSMN0P5V",
+        "seq": 29,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZU4ABYPKS2AZELY",
+        "seq": 30,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSSR0CDVLXEV7MB",
+        "seq": 30,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ7AAR85FRFG35AK",
+        "seq": 30,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ2BZ40XDY2V9L6H",
+        "seq": 32,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZK18RE0Z57CG4D3",
+        "seq": 33,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZTMP36X5702D6VL",
+        "seq": 31,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFF9NYV1K4H6LSS",
+        "seq": 33,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZW4FDKKXANR5J7T",
+        "seq": 32,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGZLFGXT4RXBPKL",
+        "seq": 34,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZYSESNT3U901X2C",
+        "seq": 35,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVHGGVME0T856DJ",
+        "seq": 33,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPMRFJKSDMJHGK0",
+        "seq": 34,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ5GLJLAC2PY1DSX",
+        "seq": 34,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZXCR5LM5787CRAX",
+        "seq": 36,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZ6TPUHWMVU6P2EL",
+        "seq": 36,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZ9WTRL5UBU2AXT9",
+        "seq": 36,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGL16AS52M0MPC7",
+        "seq": 38,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ0CXDZNP7MNH6ZF",
+        "seq": 38,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZGN8RY1AGXM84HT",
+        "seq": 36,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ20PG4T22YDHZ4E",
+        "seq": 37,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKLEG5M39APUXFX",
+        "seq": 37,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZD66L71X2XPBMVU",
+        "seq": 38,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ6TPUHWMVU6P2EL",
+        "seq": 39,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPALH2XT5SB2KY4",
+        "seq": 39,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZJ435NP4TV2EVKS",
+        "seq": 39,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZTD5NF7BNF7L385",
+        "seq": 36,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZWZVWT44YVX6UR9",
+        "seq": 41,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ1E8M2GK17XFSAN",
+        "seq": 40,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ47UZWEH17K08HK",
+        "seq": 39,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZEXBX9GPJXX3AVT",
+        "seq": 38,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZHZLS0VZGS51ZK1",
+        "seq": 38,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZKAKZ0M413TXN6W",
+        "seq": 39,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZP9JAD0EG26VB3P",
+        "seq": 41,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGR6943HW1ZZ47U",
+        "seq": 41,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZWSMFTV4C9DWNW5",
+        "seq": 40,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ14E2V97NY0NELP",
+        "seq": 41,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCJRST1YVG08FX4",
+        "seq": 42,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKY1YACGDS8V4BZ",
+        "seq": 43,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZWVUD7YLM4AV01Y",
+        "seq": 42,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ1MGUSYMNKNJT01",
+        "seq": 43,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZP9JAD0EG26VB3P",
+        "seq": 43,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ043GMH8T4T6WZ0",
+        "seq": 44,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZDL4VG8Y8ZHCWFF",
+        "seq": 44,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZR9RL6P6YTHEK2H",
+        "seq": 45,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKYCJ18MB5RCRCN",
+        "seq": 44,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZRG4DC1EF30U9H0",
+        "seq": 45,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZEVBLG61NASG2E6",
+        "seq": 45,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ5CXKG9BX4W687Z",
+        "seq": 44,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPEBFNSB46BL3KD",
+        "seq": 45,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZU8MEZASYWJX2MZ",
+        "seq": 46,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKRDUZA0PP7BUEX",
+        "seq": 46,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZE4KXW8S3T9YY4P",
+        "seq": 45,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZYSESNT3U901X2C",
+        "seq": 47,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZE4KXW8S3T9YY4P",
+        "seq": 46,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZR38XK71D34SHP4",
+        "seq": 47,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZXCR5LM5787CRAX",
+        "seq": 49,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZLAU06H68CGL0NZ",
+        "seq": 50,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZR38XK71D34SHP4",
+        "seq": 48,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKRDUZA0PP7BUEX",
+        "seq": 49,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZE28K5S6ME3GKTL",
+        "seq": 49,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZPMRFJKSDMJHGK0",
+        "seq": 48,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKJ3ASJCA7PWM4G",
+        "seq": 48,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZXCR5LM5787CRAX",
+        "seq": 50,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ6FYWBNWD62CW5Y",
+        "seq": 51,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZYSESNT3U901X2C",
+        "seq": 51,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZMHP6ZG4F12CFEC",
+        "seq": 52,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ8SZDL8J4323U2P",
+        "seq": 52,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ6TPUHWMVU6P2EL",
+        "seq": 52,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9FV17MKD7NDHA9",
+        "seq": 53,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ2XJ1VJXWRX9U3J",
+        "seq": 52,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKEW5HBX52VZRNJ",
+        "seq": 52,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZ9WTRL5UBU2AXT9",
+        "seq": 54,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ8VSW14J9SLSNS8",
+        "seq": 51,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZEXBX9GPJXX3AVT",
+        "seq": 51,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZUPSHFAS8YC7PVW",
+        "seq": 55,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZUNZ5069VMDD0AG",
+        "seq": 55,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZTCGDX21Z6FTY4P",
+        "seq": 53,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSC524FC79DBCFX",
+        "seq": 54,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZKEW5HBX52VZRNJ",
+        "seq": 55,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ615NXTCHAS7YM9",
+        "seq": 53,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ54BM4ALSMN0P5V",
+        "seq": 53,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKLEG5M39APUXFX",
+        "seq": 55,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGN8RY1AGXM84HT",
+        "seq": 54,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBBNVC6RE7ZUNSD",
+        "seq": 57,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZ8LJ9T7KL1DTJKR",
+        "seq": 56,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKJ3ASJCA7PWM4G",
+        "seq": 55,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZG55WXDFUF1Z9UB",
+        "seq": 57,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZZ3KNKZV7PFJNJA",
+        "seq": 57,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9RHCDPRF4R5Y8M",
+        "seq": 57,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5CXKG9BX4W687Z",
+        "seq": 58,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZWSMFTV4C9DWNW5",
+        "seq": 58,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZFF9NYV1K4H6LSS",
+        "seq": 59,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZAD7XM49BAJ1BDD",
+        "seq": 60,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZEXBX9GPJXX3AVT",
+        "seq": 57,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ3U4DV7D4XGC33C",
+        "seq": 59,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZS2SVMMSE2G3N2G",
+        "seq": 57,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ1E8M2GK17XFSAN",
+        "seq": 63,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZH09M7G91WA19CF",
+        "seq": 61,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZHLYZVNFK272MH8",
+        "seq": 62,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZGEN4YD9D7J0XY0",
+        "seq": 63,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZTL56EVTPE6DFT9",
+        "seq": 66,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ20PG4T22YDHZ4E",
+        "seq": 65,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ0CXDZNP7MNH6ZF",
+        "seq": 66,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9RHCDPRF4R5Y8M",
+        "seq": 64,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZK18RE0Z57CG4D3",
+        "seq": 66,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZNCER8UNTPHGFD9",
+        "seq": 62,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZR9RL6P6YTHEK2H",
+        "seq": 66,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBJ7G6RW1TV5S9U",
+        "seq": 66,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZH09M7G91WA19CF",
+        "seq": 64,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZG5SD3BLWKFU421",
+        "seq": 66,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ67FWF2F0P6VFBX",
+        "seq": 65,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZAZ3R02ZYAHJC74",
+        "seq": 65,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ8SZDL8J4323U2P",
+        "seq": 67,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ54BM4ALSMN0P5V",
+        "seq": 64,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ0CXDZNP7MNH6ZF",
+        "seq": 69,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFXBMM94H84BM5P",
+        "seq": 68,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZHLYZVNFK272MH8",
+        "seq": 68,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZXCR5LM5787CRAX",
+        "seq": 70,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9205CGMW2MVVSM",
+        "seq": 69,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBVXNG1KL6ZYGDM",
+        "seq": 70,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZRX0N474U83A8KS",
+        "seq": 69,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ3W8W5DYCDU2R2X",
+        "seq": 42,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ70MCWMGM8US0KX",
+        "seq": 70,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSXK0HEVNTNKFHH",
+        "seq": 70,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZYMV8LCTY34XHXN",
+        "seq": 71,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZGCAWL1TU779HG0",
+        "seq": 73,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZL89MZS4N38XZFZ",
+        "seq": 42,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ88W5WZ7CU7AARJ",
+        "seq": 72,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKAKZ0M413TXN6W",
+        "seq": 70,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZATT7HCWUL1BHWJ",
+        "seq": 70,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ54BM4ALSMN0P5V",
+        "seq": 69,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZWSMFTV4C9DWNW5",
+        "seq": 71,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ296NWLZ1Z9HW3W",
+        "seq": 74,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVHGGVME0T856DJ",
+        "seq": 71,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCAJ69VVA1DVW3L",
+        "seq": 72,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBBNVC6RE7ZUNSD",
+        "seq": 76,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ6AAD3AA1BDGU1W",
+        "seq": 76,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2ACSV3V0NMNU2S",
+        "seq": 77,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5DXRUBL5P1BCMB",
+        "seq": 76,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZNWY3JNFPUXGFJB",
+        "seq": 47,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZKAKZ0M413TXN6W",
+        "seq": 74,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ1SWJW0X61RR3BC",
+        "seq": 76,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZUPSHFAS8YC7PVW",
+        "seq": 78,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZX03GK0YU60D2WT",
+        "seq": 75,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZGL16AS52M0MPC7",
+        "seq": 79,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFKT1NC726CR4DV",
+        "seq": 75,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ1SWJW0X61RR3BC",
+        "seq": 77,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZH8NJZBMW4GVG7K",
+        "seq": 79,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSU4KWLPMB3JZLD",
+        "seq": 78,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZFKT1NC726CR4DV",
+        "seq": 76,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5DXRUBL5P1BCMB",
+        "seq": 79,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ5DXRUBL5P1BCMB",
+        "seq": 80,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZR38XK71D34SHP4",
+        "seq": 79,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ0CXDZNP7MNH6ZF",
+        "seq": 81,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZX8XH9MNX5NCLW6",
+        "seq": 79,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ1355BSL7VG9J8K",
+        "seq": 81,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZHZLS0VZGS51ZK1",
+        "seq": 78,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZLBR0FNS7TRA74F",
+        "seq": 81,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPEBFNSB46BL3KD",
+        "seq": 82,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZATT7HCWUL1BHWJ",
+        "seq": 82,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMHP6ZG4F12CFEC",
+        "seq": 86,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZHU9WY80TGXYTV3",
+        "seq": 83,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ0VPWZHKZMHGYVN",
+        "seq": 84,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZZLH3ADFF7EF5WK",
+        "seq": 85,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZNEBNHAR83CLGJT",
+        "seq": 82,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZNMPGECD99HBDK6",
+        "seq": 84,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZWSMFTV4C9DWNW5",
+        "seq": 83,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5DXRUBL5P1BCMB",
+        "seq": 86,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZNU8VRZAPRMGCB0",
+        "seq": 84,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZEXBX9GPJXX3AVT",
+        "seq": 86,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZYK1E8A2UU5PT6X",
+        "seq": 87,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9XXDCVBV35N70K",
+        "seq": 87,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZD79LVHY6EHZ5EM",
+        "seq": 88,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZG76RNXFFHJBJC5",
+        "seq": 91,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ202GSL3WUZ18BN",
+        "seq": 90,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9H6E30YJJ74AWB",
+        "seq": 89,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBMUFS6NHZ0WL2U",
+        "seq": 92,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZDUS2E6A1V3KV1K",
+        "seq": 88,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVW0KLA5C5CJVMD",
+        "seq": 90,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZLBR0FNS7TRA74F",
+        "seq": 91,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2ACSV3V0NMNU2S",
+        "seq": 95,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZHZLS0VZGS51ZK1",
+        "seq": 90,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZBVXNG1KL6ZYGDM",
+        "seq": 93,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZE28K5S6ME3GKTL",
+        "seq": 95,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9205CGMW2MVVSM",
+        "seq": 94,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZE4KXW8S3T9YY4P",
+        "seq": 95,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ70MCWMGM8US0KX",
+        "seq": 96,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ3PMN09MFBUV1WL",
+        "seq": 95,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMMT7C0MVSD917Z",
+        "seq": 71,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZK81Y196306J8BP",
+        "seq": 95,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZNU8VRZAPRMGCB0",
+        "seq": 95,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZNEBNHAR83CLGJT",
+        "seq": 94,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVHGGVME0T856DJ",
+        "seq": 95,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKAKZ0M413TXN6W",
+        "seq": 95,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVD2CD7ZJABC8SS",
+        "seq": 95,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZLBR0FNS7TRA74F",
+        "seq": 98,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZGZLFGXT4RXBPKL",
+        "seq": 99,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ6AAD3AA1BDGU1W",
+        "seq": 100,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZZ3KNKZV7PFJNJA",
+        "seq": 100,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2V0E7HNDXXYFBF",
+        "seq": 98,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGCAWL1TU779HG0",
+        "seq": 103,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZD66L71X2XPBMVU",
+        "seq": 102,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ7PDUZ9WXXGC2DY",
+        "seq": 102,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZLBR0FNS7TRA74F",
+        "seq": 103,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZYSESNT3U901X2C",
+        "seq": 102,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZ7AAR85FRFG35AK",
+        "seq": 100,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZK18RE0Z57CG4D3",
+        "seq": 103,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFF9NYV1K4H6LSS",
+        "seq": 102,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZG76RNXFFHJBJC5",
+        "seq": 105,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVW0KLA5C5CJVMD",
+        "seq": 101,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZH8NJZBMW4GVG7K",
+        "seq": 106,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZBVXNG1KL6ZYGDM",
+        "seq": 104,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMT4MS4AZHB9ZS7",
+        "seq": 105,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZHU9WY80TGXYTV3",
+        "seq": 104,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZYN9666XU913KFB",
+        "seq": 104,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZ5GLJLAC2PY1DSX",
+        "seq": 103,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZVCKW3ATU4UYD9Y",
+        "seq": 107,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ1E8M2GK17XFSAN",
+        "seq": 106,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCJRST1YVG08FX4",
+        "seq": 106,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBMUFS6NHZ0WL2U",
+        "seq": 107,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9H6E30YJJ74AWB",
+        "seq": 106,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZK18RE0Z57CG4D3",
+        "seq": 108,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZWZVWT44YVX6UR9",
+        "seq": 82,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ6AAD3AA1BDGU1W",
+        "seq": 110,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZG55WXDFUF1Z9UB",
+        "seq": 109,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ615NXTCHAS7YM9",
+        "seq": 108,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZSC524FC79DBCFX",
+        "seq": 111,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZYMV8LCTY34XHXN",
+        "seq": 111,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZ37GH6MX9PLGH8M",
+        "seq": 109,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ0VPWZHKZMHGYVN",
+        "seq": 110,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZYMV8LCTY34XHXN",
+        "seq": 112,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZAZ3R02ZYAHJC74",
+        "seq": 110,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZX03GK0YU60D2WT",
+        "seq": 109,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZH09M7G91WA19CF",
+        "seq": 112,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZP9JAD0EG26VB3P",
+        "seq": 112,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZSLLLSG6VUKUSBH",
+        "seq": 111,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGFEGWLHHBHJPHH",
+        "seq": 114,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCHYYYSC68A6LYT",
+        "seq": 111,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZH8FSW4HR61FJFL",
+        "seq": 114,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ0CXDZNP7MNH6ZF",
+        "seq": 115,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ61XB8KG4H4EVL0",
+        "seq": 114,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ54BM4ALSMN0P5V",
+        "seq": 112,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZNU8VRZAPRMGCB0",
+        "seq": 112,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ7G69P7KMAB58WZ",
+        "seq": 112,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ6FYWBNWD62CW5Y",
+        "seq": 115,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZNJ5JLGHPPC8RSF",
+        "seq": 116,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ8LJ9T7KL1DTJKR",
+        "seq": 116,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ9F3FLT04AYVRGC",
+        "seq": 116,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZWZVWT44YVX6UR9",
+        "seq": 90,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ0B5BLZZ5SRKGBW",
+        "seq": 119,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ3PMN09MFBUV1WL",
+        "seq": 116,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ150B007VREGF04",
+        "seq": 117,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9XXDCVBV35N70K",
+        "seq": 117,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZEVBLG61NASG2E6",
+        "seq": 120,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZYSESNT3U901X2C",
+        "seq": 119,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFUXMBR68ZG9LFB",
+        "seq": 120,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ1355BSL7VG9J8K",
+        "seq": 121,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPEBFNSB46BL3KD",
+        "seq": 93,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZLBR0FNS7TRA74F",
+        "seq": 122,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZH8FSW4HR61FJFL",
+        "seq": 122,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZU0AP4935BHKNFH",
+        "seq": 119,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZY1YC737SWABBCV",
+        "seq": 121,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKY1YACGDS8V4BZ",
+        "seq": 123,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ7XWWVHXMAX94ZB",
+        "seq": 124,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZR52EW2LWLUZ6LT",
+        "seq": 122,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKRDUZA0PP7BUEX",
+        "seq": 124,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBVXNG1KL6ZYGDM",
+        "seq": 123,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVCKW3ATU4UYD9Y",
+        "seq": 127,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2ACSV3V0NMNU2S",
+        "seq": 129,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSSR0CDVLXEV7MB",
+        "seq": 125,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ987XR0XLZ29V8Y",
+        "seq": 125,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVD2CD7ZJABC8SS",
+        "seq": 124,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ3PMN09MFBUV1WL",
+        "seq": 125,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZNMPGECD99HBDK6",
+        "seq": 127,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZC95ZJV3SFCGZSA",
+        "seq": 129,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKLEG5M39APUXFX",
+        "seq": 130,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZJ435NP4TV2EVKS",
+        "seq": 130,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ20PG4T22YDHZ4E",
+        "seq": 101,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ150B007VREGF04",
+        "seq": 128,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5DXRUBL5P1BCMB",
+        "seq": 132,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ7XWWVHXMAX94ZB",
+        "seq": 131,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZG55WXDFUF1Z9UB",
+        "seq": 130,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2DJ8C819FZA3LL",
+        "seq": 132,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFKT1NC726CR4DV",
+        "seq": 127,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZTMP36X5702D6VL",
+        "seq": 131,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZWSMFTV4C9DWNW5",
+        "seq": 128,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZH09M7G91WA19CF",
+        "seq": 131,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZHU9WY80TGXYTV3",
+        "seq": 130,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGL16AS52M0MPC7",
+        "seq": 133,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZH8FSW4HR61FJFL",
+        "seq": 134,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZLNUA86PWBE6AJ8",
+        "seq": 131,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZUNZ5069VMDD0AG",
+        "seq": 137,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZXFTHAGYHWM8DTM",
+        "seq": 133,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZR38XK71D34SHP4",
+        "seq": 134,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZH8NJZBMW4GVG7K",
+        "seq": 139,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZEVBLG61NASG2E6",
+        "seq": 137,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2ANMTS60F1YP5Z",
+        "seq": 136,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZ987XR0XLZ29V8Y",
+        "seq": 137,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCAJ69VVA1DVW3L",
+        "seq": 107,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZLNUA86PWBE6AJ8",
+        "seq": 135,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ37GH6MX9PLGH8M",
+        "seq": 139,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZNJ5JLGHPPC8RSF",
+        "seq": 138,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ9205CGMW2MVVSM",
+        "seq": 138,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZG76RNXFFHJBJC5",
+        "seq": 141,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ202GSL3WUZ18BN",
+        "seq": 140,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ8LJ9T7KL1DTJKR",
+        "seq": 142,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2DWH2MU74N15NG",
+        "seq": 140,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZNJ5JLGHPPC8RSF",
+        "seq": 141,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMWSN4GYX8ZW5VN",
+        "seq": 141,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZWVUD7YLM4AV01Y",
+        "seq": 117,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZZ1MXZG0PV5M5TC",
+        "seq": 144,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9FV17MKD7NDHA9",
+        "seq": 119,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9F3FLT04AYVRGC",
+        "seq": 144,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZL89MZS4N38XZFZ",
+        "seq": 111,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ5UXT5LK96J386C",
+        "seq": 145,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ8VVFYH1ANK7X5F",
+        "seq": 119,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZHXNNJCC7RJK546",
+        "seq": 151,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZLAU06H68CGL0NZ",
+        "seq": 147,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2BZ40XDY2V9L6H",
+        "seq": 147,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ88W5WZ7CU7AARJ",
+        "seq": 150,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZZ1MXZG0PV5M5TC",
+        "seq": 148,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPEBFNSB46BL3KD",
+        "seq": 121,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5UXT5LK96J386C",
+        "seq": 149,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZU4ABYPKS2AZELY",
+        "seq": 148,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZYK1E8A2UU5PT6X",
+        "seq": 149,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ7XWWVHXMAX94ZB",
+        "seq": 149,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZHZLS0VZGS51ZK1",
+        "seq": 146,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPALH2XT5SB2KY4",
+        "seq": 151,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZR38XK71D34SHP4",
+        "seq": 147,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBJ7G6RW1TV5S9U",
+        "seq": 148,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ20PG4T22YDHZ4E",
+        "seq": 122,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZP9JAD0EG26VB3P",
+        "seq": 150,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2V0E7HNDXXYFBF",
+        "seq": 150,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZR52EW2LWLUZ6LT",
+        "seq": 149,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ1E8M2GK17XFSAN",
+        "seq": 151,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVW0KLA5C5CJVMD",
+        "seq": 149,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZNJ5JLGHPPC8RSF",
+        "seq": 151,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZP9JAD0EG26VB3P",
+        "seq": 151,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSLLLSG6VUKUSBH",
+        "seq": 147,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKLEG5M39APUXFX",
+        "seq": 152,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZLBR0FNS7TRA74F",
+        "seq": 152,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ9205CGMW2MVVSM",
+        "seq": 151,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSC524FC79DBCFX",
+        "seq": 153,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ8SZDL8J4323U2P",
+        "seq": 152,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZLNUA86PWBE6AJ8",
+        "seq": 150,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZDUS2E6A1V3KV1K",
+        "seq": 151,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZGN8RY1AGXM84HT",
+        "seq": 155,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZLAU06H68CGL0NZ",
+        "seq": 155,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ7PDUZ9WXXGC2DY",
+        "seq": 154,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBMUFS6NHZ0WL2U",
+        "seq": 127,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKLEG5M39APUXFX",
+        "seq": 155,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZJMMBJW9LUC8527",
+        "seq": 127,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ202GSL3WUZ18BN",
+        "seq": 155,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZL592FUMJ1BVE76",
+        "seq": 152,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZDL4VG8Y8ZHCWFF",
+        "seq": 156,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZR38XK71D34SHP4",
+        "seq": 154,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ8SZDL8J4323U2P",
+        "seq": 155,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ70MCWMGM8US0KX",
+        "seq": 157,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZU4ABYPKS2AZELY",
+        "seq": 157,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZR9RL6P6YTHEK2H",
+        "seq": 160,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCHNRZLEMUAM3XX",
+        "seq": 155,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZD8GZSDMKF45GRC",
+        "seq": 156,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZH09M7G91WA19CF",
+        "seq": 159,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZATT7HCWUL1BHWJ",
+        "seq": 158,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ0VPWZHKZMHGYVN",
+        "seq": 159,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZCA2WW7PUPR6WJK",
+        "seq": 159,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZLBR0FNS7TRA74F",
+        "seq": 159,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZDKRAJ213Z6RSYC",
+        "seq": 160,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFT96DH4URHWSGK",
+        "seq": 156,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCAJ69VVA1DVW3L",
+        "seq": 128,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZRG4DC1EF30U9H0",
+        "seq": 159,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5J33GE96CDFSEE",
+        "seq": 136,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCJRST1YVG08FX4",
+        "seq": 159,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPEBFNSB46BL3KD",
+        "seq": 135,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZD4XG73TM680HZY",
+        "seq": 161,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZXFTHAGYHWM8DTM",
+        "seq": 159,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZYK1E8A2UU5PT6X",
+        "seq": 163,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ61XB8KG4H4EVL0",
+        "seq": 162,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKEW5HBX52VZRNJ",
+        "seq": 163,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ7G69P7KMAB58WZ",
+        "seq": 158,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZX8XH9MNX5NCLW6",
+        "seq": 164,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBS6LCK4GJ4MVT0",
+        "seq": 135,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZYK1E8A2UU5PT6X",
+        "seq": 167,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFKT1NC726CR4DV",
+        "seq": 162,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZATT7HCWUL1BHWJ",
+        "seq": 166,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZDUS2E6A1V3KV1K",
+        "seq": 165,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZUNZ5069VMDD0AG",
+        "seq": 168,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZD4XG73TM680HZY",
+        "seq": 167,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKEW5HBX52VZRNJ",
+        "seq": 168,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZKY1YACGDS8V4BZ",
+        "seq": 170,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZW4FDKKXANR5J7T",
+        "seq": 169,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZEXBX9GPJXX3AVT",
+        "seq": 167,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZZLH3ADFF7EF5WK",
+        "seq": 169,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZC95ZJV3SFCGZSA",
+        "seq": 170,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ70MCWMGM8US0KX",
+        "seq": 170,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZLK7A7FFEAYNSSA",
+        "seq": 144,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKP48ASPLR9043F",
+        "seq": 172,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ202GSL3WUZ18BN",
+        "seq": 173,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMM3WXPVGGMYSFB",
+        "seq": 167,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFXBMM94H84BM5P",
+        "seq": 173,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBS6LCK4GJ4MVT0",
+        "seq": 143,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZTL56EVTPE6DFT9",
+        "seq": 175,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9FV17MKD7NDHA9",
+        "seq": 149,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ043GMH8T4T6WZ0",
+        "seq": 148,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9205CGMW2MVVSM",
+        "seq": 173,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZWVUD7YLM4AV01Y",
+        "seq": 148,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ3PMN09MFBUV1WL",
+        "seq": 173,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFXBMM94H84BM5P",
+        "seq": 175,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ293U0J0ZWN6SF6",
+        "seq": 177,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBS6LCK4GJ4MVT0",
+        "seq": 145,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZRG4DC1EF30U9H0",
+        "seq": 174,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZDUS2E6A1V3KV1K",
+        "seq": 174,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZY1YC737SWABBCV",
+        "seq": 147,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZDKRAJ213Z6RSYC",
+        "seq": 177,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ6AAD3AA1BDGU1W",
+        "seq": 151,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZNJ5JLGHPPC8RSF",
+        "seq": 176,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ37GH6MX9PLGH8M",
+        "seq": 178,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZAD7XM49BAJ1BDD",
+        "seq": 176,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ3W8W5DYCDU2R2X",
+        "seq": 150,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZRG4DC1EF30U9H0",
+        "seq": 178,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFF9NYV1K4H6LSS",
+        "seq": 177,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZ5GLJLAC2PY1DSX",
+        "seq": 178,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ2DJ8C819FZA3LL",
+        "seq": 182,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5J33GE96CDFSEE",
+        "seq": 154,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZD79LVHY6EHZ5EM",
+        "seq": 178,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZRX0N474U83A8KS",
+        "seq": 178,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ37GH6MX9PLGH8M",
+        "seq": 181,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZYN9666XU913KFB",
+        "seq": 149,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZFKT1NC726CR4DV",
+        "seq": 177,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ14E2V97NY0NELP",
+        "seq": 150,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2ANMTS60F1YP5Z",
+        "seq": 180,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZG55WXDFUF1Z9UB",
+        "seq": 183,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ6TPUHWMVU6P2EL",
+        "seq": 184,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZLAU06H68CGL0NZ",
+        "seq": 184,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZL89MZS4N38XZFZ",
+        "seq": 150,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBVXNG1KL6ZYGDM",
+        "seq": 182,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZG55WXDFUF1Z9UB",
+        "seq": 184,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ67FWF2F0P6VFBX",
+        "seq": 184,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKP48ASPLR9043F",
+        "seq": 184,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ9F3FLT04AYVRGC",
+        "seq": 186,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9H6E30YJJ74AWB",
+        "seq": 184,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ202GSL3WUZ18BN",
+        "seq": 186,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFUXMBR68ZG9LFB",
+        "seq": 184,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9FV17MKD7NDHA9",
+        "seq": 160,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ293U0J0ZWN6SF6",
+        "seq": 188,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZRG4DC1EF30U9H0",
+        "seq": 186,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9H6E30YJJ74AWB",
+        "seq": 186,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZZLH3ADFF7EF5WK",
+        "seq": 185,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZZ3KNKZV7PFJNJA",
+        "seq": 186,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5E8WNHNHYS212V",
+        "seq": 160,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGL16AS52M0MPC7",
+        "seq": 187,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZKEW5HBX52VZRNJ",
+        "seq": 189,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZG5SD3BLWKFU421",
+        "seq": 188,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ6TPUHWMVU6P2EL",
+        "seq": 191,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZUNZ5069VMDD0AG",
+        "seq": 192,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCHNRZLEMUAM3XX",
+        "seq": 187,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2ANMTS60F1YP5Z",
+        "seq": 189,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ0B5BLZZ5SRKGBW",
+        "seq": 195,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5DXRUBL5P1BCMB",
+        "seq": 195,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVHGGVME0T856DJ",
+        "seq": 188,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZZL7XFX5DWPA8YH",
+        "seq": 162,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ7G69P7KMAB58WZ",
+        "seq": 188,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZDUS2E6A1V3KV1K",
+        "seq": 192,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZKJ3ASJCA7PWM4G",
+        "seq": 191,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ1064E10BM0YZYL",
+        "seq": 195,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9205CGMW2MVVSM",
+        "seq": 192,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZK18RE0Z57CG4D3",
+        "seq": 192,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZWVUD7YLM4AV01Y",
+        "seq": 165,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFCWZMJ7PSXVYUJ",
+        "seq": 193,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZEXBX9GPJXX3AVT",
+        "seq": 190,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9B4BZLSPBTWR9W",
+        "seq": 193,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5UJYXPCLXGBNE2",
+        "seq": 191,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZLAU06H68CGL0NZ",
+        "seq": 196,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2DJ8C819FZA3LL",
+        "seq": 198,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBS6LCK4GJ4MVT0",
+        "seq": 165,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ0CXDZNP7MNH6ZF",
+        "seq": 197,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ9XXDCVBV35N70K",
+        "seq": 195,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ1E8M2GK17XFSAN",
+        "seq": 195,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ37GH6MX9PLGH8M",
+        "seq": 196,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZG76RNXFFHJBJC5",
+        "seq": 198,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2V0E7HNDXXYFBF",
+        "seq": 197,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZWSMFTV4C9DWNW5",
+        "seq": 192,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMWSN4GYX8ZW5VN",
+        "seq": 195,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZW4FDKKXANR5J7T",
+        "seq": 199,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZYSESNT3U901X2C",
+        "seq": 196,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ6FYWBNWD62CW5Y",
+        "seq": 201,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ043GMH8T4T6WZ0",
+        "seq": 173,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSLLLSG6VUKUSBH",
+        "seq": 193,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZD79LVHY6EHZ5EM",
+        "seq": 198,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMWSN4GYX8ZW5VN",
+        "seq": 197,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ2V0E7HNDXXYFBF",
+        "seq": 200,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKEW5HBX52VZRNJ",
+        "seq": 203,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVDFYZD088NHJN5",
+        "seq": 203,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKAKZ0M413TXN6W",
+        "seq": 200,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZAA89T41HH3MMCS",
+        "seq": 203,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZD8GZSDMKF45GRC",
+        "seq": 200,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZG76RNXFFHJBJC5",
+        "seq": 204,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZHZLS0VZGS51ZK1",
+        "seq": 173,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZH09M7G91WA19CF",
+        "seq": 202,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZTCGDX21Z6FTY4P",
+        "seq": 198,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZKRDUZA0PP7BUEX",
+        "seq": 201,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSSR0CDVLXEV7MB",
+        "seq": 202,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZH09M7G91WA19CF",
+        "seq": 204,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPMRFJKSDMJHGK0",
+        "seq": 205,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMHP6ZG4F12CFEC",
+        "seq": 208,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ5DXRUBL5P1BCMB",
+        "seq": 210,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZKYCJ18MB5RCRCN",
+        "seq": 178,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGCAWL1TU779HG0",
+        "seq": 209,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZAD7XM49BAJ1BDD",
+        "seq": 205,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZY1YC737SWABBCV",
+        "seq": 181,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBW966JBAJXX3ER",
+        "seq": 209,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ6RBP2BMA3F49TJ",
+        "seq": 183,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVDFYZD088NHJN5",
+        "seq": 212,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPWFEN6UT9W3E34",
+        "seq": 181,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMT4MS4AZHB9ZS7",
+        "seq": 207,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ3W8W5DYCDU2R2X",
+        "seq": 185,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBS6LCK4GJ4MVT0",
+        "seq": 182,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ2V0E7HNDXXYFBF",
+        "seq": 210,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSU4KWLPMB3JZLD",
+        "seq": 211,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZSC524FC79DBCFX",
+        "seq": 213,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZL89MZS4N38XZFZ",
+        "seq": 180,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ6RBP2BMA3F49TJ",
+        "seq": 187,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2ANMTS60F1YP5Z",
+        "seq": 212,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZV8K6Y5NPDA4VJR",
+        "seq": 212,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ70MCWMGM8US0KX",
+        "seq": 212,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZL89MZS4N38XZFZ",
+        "seq": 181,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZRG4DC1EF30U9H0",
+        "seq": 215,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ7PDUZ9WXXGC2DY",
+        "seq": 212,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZWSMFTV4C9DWNW5",
+        "seq": 210,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZZ3KNKZV7PFJNJA",
+        "seq": 215,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ150B007VREGF04",
+        "seq": 215,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZD66L71X2XPBMVU",
+        "seq": 218,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZE4KXW8S3T9YY4P",
+        "seq": 217,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ8VSW14J9SLSNS8",
+        "seq": 217,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFU54JS41GNNKX4",
+        "seq": 217,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5CXKG9BX4W687Z",
+        "seq": 192,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ987XR0XLZ29V8Y",
+        "seq": 220,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ47UZWEH17K08HK",
+        "seq": 161,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZY1YC737SWABBCV",
+        "seq": 190,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9H6E30YJJ74AWB",
+        "seq": 218,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZGL16AS52M0MPC7",
+        "seq": 219,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ615NXTCHAS7YM9",
+        "seq": 218,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2V0E7HNDXXYFBF",
+        "seq": 219,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9RHCDPRF4R5Y8M",
+        "seq": 224,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9205CGMW2MVVSM",
+        "seq": 222,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFXBMM94H84BM5P",
+        "seq": 223,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ6TPUHWMVU6P2EL",
+        "seq": 224,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPWFEN6UT9W3E34",
+        "seq": 194,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBBNVC6RE7ZUNSD",
+        "seq": 218,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVHGGVME0T856DJ",
+        "seq": 221,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ202GSL3WUZ18BN",
+        "seq": 226,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ5E8WNHNHYS212V",
+        "seq": 196,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPWFEN6UT9W3E34",
+        "seq": 195,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ47UZWEH17K08HK",
+        "seq": 166,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ7G69P7KMAB58WZ",
+        "seq": 222,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZFCWZMJ7PSXVYUJ",
+        "seq": 225,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZZ1MXZG0PV5M5TC",
+        "seq": 225,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZKAKZ0M413TXN6W",
+        "seq": 225,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZDUS2E6A1V3KV1K",
+        "seq": 227,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ7XWWVHXMAX94ZB",
+        "seq": 229,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9205CGMW2MVVSM",
+        "seq": 228,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ9B4BZLSPBTWR9W",
+        "seq": 229,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGHMJHCGY67S7UE",
+        "seq": 230,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ6TPUHWMVU6P2EL",
+        "seq": 229,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9F3FLT04AYVRGC",
+        "seq": 231,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZRX0N474U83A8KS",
+        "seq": 201,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZEXBX9GPJXX3AVT",
+        "seq": 225,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5CXKG9BX4W687Z",
+        "seq": 204,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZK18RE0Z57CG4D3",
+        "seq": 230,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMM3WXPVGGMYSFB",
+        "seq": 222,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCJRST1YVG08FX4",
+        "seq": 228,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ1355BSL7VG9J8K",
+        "seq": 233,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZD4XG73TM680HZY",
+        "seq": 232,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZD66L71X2XPBMVU",
+        "seq": 234,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZK18RE0Z57CG4D3",
+        "seq": 232,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZKRDUZA0PP7BUEX",
+        "seq": 231,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSSR0CDVLXEV7MB",
+        "seq": 232,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZD79LVHY6EHZ5EM",
+        "seq": 232,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMHP6ZG4F12CFEC",
+        "seq": 236,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ6AAD3AA1BDGU1W",
+        "seq": 208,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZYMV8LCTY34XHXN",
+        "seq": 232,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZSLLLSG6VUKUSBH",
+        "seq": 229,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ0L7RZSNV37XNCH",
+        "seq": 204,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZU8MEZASYWJX2MZ",
+        "seq": 232,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFU54JS41GNNKX4",
+        "seq": 234,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ615NXTCHAS7YM9",
+        "seq": 234,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCHNRZLEMUAM3XX",
+        "seq": 233,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZZL7XFX5DWPA8YH",
+        "seq": 207,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBMUFS6NHZ0WL2U",
+        "seq": 211,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZNEBNHAR83CLGJT",
+        "seq": 235,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZD4XG73TM680HZY",
+        "seq": 238,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPMRFJKSDMJHGK0",
+        "seq": 237,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ88W5WZ7CU7AARJ",
+        "seq": 241,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ0VPWZHKZMHGYVN",
+        "seq": 237,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKEW5HBX52VZRNJ",
+        "seq": 239,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZNU8VRZAPRMGCB0",
+        "seq": 239,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBVXNG1KL6ZYGDM",
+        "seq": 237,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5CXKG9BX4W687Z",
+        "seq": 212,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKYCJ18MB5RCRCN",
+        "seq": 212,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZUPSHFAS8YC7PVW",
+        "seq": 241,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZSC524FC79DBCFX",
+        "seq": 240,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFCWZMJ7PSXVYUJ",
+        "seq": 240,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZHTVV4NY27HXVJ0",
+        "seq": 212,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZW4FDKKXANR5J7T",
+        "seq": 242,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ6TPUHWMVU6P2EL",
+        "seq": 243,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGCAWL1TU779HG0",
+        "seq": 243,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZVCKW3ATU4UYD9Y",
+        "seq": 246,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZJ435NP4TV2EVKS",
+        "seq": 241,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ7G69P7KMAB58WZ",
+        "seq": 239,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5DXRUBL5P1BCMB",
+        "seq": 244,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZHZLS0VZGS51ZK1",
+        "seq": 212,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ7XWWVHXMAX94ZB",
+        "seq": 245,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKYCJ18MB5RCRCN",
+        "seq": 215,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ7PDUZ9WXXGC2DY",
+        "seq": 239,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZD79LVHY6EHZ5EM",
+        "seq": 242,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZE4KXW8S3T9YY4P",
+        "seq": 241,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ8SZDL8J4323U2P",
+        "seq": 241,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ8VVFYH1ANK7X5F",
+        "seq": 192,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPALH2XT5SB2KY4",
+        "seq": 246,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ9F3FLT04AYVRGC",
+        "seq": 246,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKEW5HBX52VZRNJ",
+        "seq": 245,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZX03GK0YU60D2WT",
+        "seq": 241,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZEVBLG61NASG2E6",
+        "seq": 246,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZSLLLSG6VUKUSBH",
+        "seq": 240,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZG5SD3BLWKFU421",
+        "seq": 245,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ6VSE4E3JEF89RB",
+        "seq": 247,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ9RHCDPRF4R5Y8M",
+        "seq": 249,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ37GH6MX9PLGH8M",
+        "seq": 248,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZJ435NP4TV2EVKS",
+        "seq": 247,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCJRST1YVG08FX4",
+        "seq": 245,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ6AAD3AA1BDGU1W",
+        "seq": 223,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZUNZ5069VMDD0AG",
+        "seq": 252,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ8SZDL8J4323U2P",
+        "seq": 248,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZL592FUMJ1BVE76",
+        "seq": 247,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZUPSHFAS8YC7PVW",
+        "seq": 251,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZJ435NP4TV2EVKS",
+        "seq": 251,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZK81Y196306J8BP",
+        "seq": 222,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSU4KWLPMB3JZLD",
+        "seq": 252,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ6TPUHWMVU6P2EL",
+        "seq": 253,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSLLLSG6VUKUSBH",
+        "seq": 248,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ150B007VREGF04",
+        "seq": 252,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZH8FSW4HR61FJFL",
+        "seq": 250,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFCWZMJ7PSXVYUJ",
+        "seq": 252,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ7AAR85FRFG35AK",
+        "seq": 199,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2ACSV3V0NMNU2S",
+        "seq": 257,
+        "type": "battery"
+      }
+    ],
+    "late": [
+      {
+        "vin": "ZZZCHNRZLEMUAM3XX",
+        "seq": 5,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMMT7C0MVSD917Z",
+        "seq": 3,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZC93L87KE93BHWW",
+        "seq": 2,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGR6943HW1ZZ47U",
+        "seq": 7,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5UXT5LK96J386C",
+        "seq": 14,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVW0KLA5C5CJVMD",
+        "seq": 2,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZU8MEZASYWJX2MZ",
+        "seq": 14,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ150B007VREGF04",
+        "seq": 17,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ1355BSL7VG9J8K",
+        "seq": 17,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZTD5NF7BNF7L385",
+        "seq": 8,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ150B007VREGF04",
+        "seq": 3,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ5DXRUBL5P1BCMB",
+        "seq": 26,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCAJ69VVA1DVW3L",
+        "seq": 11,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2DJ8C819FZA3LL",
+        "seq": 1,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZXFV6CFE1PLKJW5",
+        "seq": 2,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVCKW3ATU4UYD9Y",
+        "seq": 2,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZYK1E8A2UU5PT6X",
+        "seq": 18,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ7PDUZ9WXXGC2DY",
+        "seq": 17,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZY1YC737SWABBCV",
+        "seq": 37,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZKP48ASPLR9043F",
+        "seq": 11,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ9RHCDPRF4R5Y8M",
+        "seq": 35,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZLNUA86PWBE6AJ8",
+        "seq": 25,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ37GH6MX9PLGH8M",
+        "seq": 32,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMM3WXPVGGMYSFB",
+        "seq": 6,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZUPSHFAS8YC7PVW",
+        "seq": 32,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZTMP36X5702D6VL",
+        "seq": 18,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSLLLSG6VUKUSBH",
+        "seq": 12,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ293U0J0ZWN6SF6",
+        "seq": 25,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZHLYZVNFK272MH8",
+        "seq": 21,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ8SZDL8J4323U2P",
+        "seq": 43,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZZ1MXZG0PV5M5TC",
+        "seq": 38,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9FV17MKD7NDHA9",
+        "seq": 12,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ61XB8KG4H4EVL0",
+        "seq": 17,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ1MGUSYMNKNJT01",
+        "seq": 36,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMT4MS4AZHB9ZS7",
+        "seq": 48,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVD2CD7ZJABC8SS",
+        "seq": 39,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZDL4VG8Y8ZHCWFF",
+        "seq": 37,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZFT96DH4URHWSGK",
+        "seq": 45,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ615NXTCHAS7YM9",
+        "seq": 30,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSSR0CDVLXEV7MB",
+        "seq": 54,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVCKW3ATU4UYD9Y",
+        "seq": 46,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZEVBLG61NASG2E6",
+        "seq": 48,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZHZLS0VZGS51ZK1",
+        "seq": 24,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ293U0J0ZWN6SF6",
+        "seq": 50,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5UXT5LK96J386C",
+        "seq": 43,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZAA89T41HH3MMCS",
+        "seq": 35,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZTMP36X5702D6VL",
+        "seq": 42,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZAA89T41HH3MMCS",
+        "seq": 23,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ8SZDL8J4323U2P",
+        "seq": 26,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZR38XK71D34SHP4",
+        "seq": 42,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZAD7XM49BAJ1BDD",
+        "seq": 35,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ6TPUHWMVU6P2EL",
+        "seq": 44,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKAKZ0M413TXN6W",
+        "seq": 29,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFCWZMJ7PSXVYUJ",
+        "seq": 30,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSLLLSG6VUKUSBH",
+        "seq": 44,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVDFYZD088NHJN5",
+        "seq": 44,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZEVBLG61NASG2E6",
+        "seq": 61,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZR38XK71D34SHP4",
+        "seq": 67,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZD4XG73TM680HZY",
+        "seq": 46,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZNJ5JLGHPPC8RSF",
+        "seq": 37,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZWVUD7YLM4AV01Y",
+        "seq": 59,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZK18RE0Z57CG4D3",
+        "seq": 61,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCJRST1YVG08FX4",
+        "seq": 47,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9XXDCVBV35N70K",
+        "seq": 72,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ615NXTCHAS7YM9",
+        "seq": 66,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ1MGUSYMNKNJT01",
+        "seq": 73,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZZL7XFX5DWPA8YH",
+        "seq": 18,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZUNZ5069VMDD0AG",
+        "seq": 46,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2DWH2MU74N15NG",
+        "seq": 53,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZHXNNJCC7RJK546",
+        "seq": 51,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ9B4BZLSPBTWR9W",
+        "seq": 52,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5CXKG9BX4W687Z",
+        "seq": 61,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ6TPUHWMVU6P2EL",
+        "seq": 57,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZJ435NP4TV2EVKS",
+        "seq": 67,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZVDFYZD088NHJN5",
+        "seq": 76,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZD8GZSDMKF45GRC",
+        "seq": 62,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ20PG4T22YDHZ4E",
+        "seq": 48,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9XXDCVBV35N70K",
+        "seq": 61,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ67FWF2F0P6VFBX",
+        "seq": 54,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZYMV8LCTY34XHXN",
+        "seq": 78,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ615NXTCHAS7YM9",
+        "seq": 56,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZMHP6ZG4F12CFEC",
+        "seq": 66,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ8VSW14J9SLSNS8",
+        "seq": 92,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ7AAR85FRFG35AK",
+        "seq": 62,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ293U0J0ZWN6SF6",
+        "seq": 74,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCHYYYSC68A6LYT",
+        "seq": 91,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBMUFS6NHZ0WL2U",
+        "seq": 62,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5DXRUBL5P1BCMB",
+        "seq": 78,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZR52EW2LWLUZ6LT",
+        "seq": 98,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ293U0J0ZWN6SF6",
+        "seq": 86,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGL16AS52M0MPC7",
+        "seq": 83,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGFEGWLHHBHJPHH",
+        "seq": 87,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBJ7G6RW1TV5S9U",
+        "seq": 73,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZYN9666XU913KFB",
+        "seq": 87,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ293U0J0ZWN6SF6",
+        "seq": 96,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ9F3FLT04AYVRGC",
+        "seq": 82,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2ANMTS60F1YP5Z",
+        "seq": 110,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ2V0E7HNDXXYFBF",
+        "seq": 89,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2V0E7HNDXXYFBF",
+        "seq": 113,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSXK0HEVNTNKFHH",
+        "seq": 88,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPLR1LY5U2LNF6X",
+        "seq": 101,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPALH2XT5SB2KY4",
+        "seq": 111,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZRG4DC1EF30U9H0",
+        "seq": 83,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZX03GK0YU60D2WT",
+        "seq": 91,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZTD5NF7BNF7L385",
+        "seq": 98,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZG76RNXFFHJBJC5",
+        "seq": 115,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBMUFS6NHZ0WL2U",
+        "seq": 82,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMHP6ZG4F12CFEC",
+        "seq": 107,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZXFTHAGYHWM8DTM",
+        "seq": 102,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZPALH2XT5SB2KY4",
+        "seq": 91,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ1064E10BM0YZYL",
+        "seq": 86,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZGCAWL1TU779HG0",
+        "seq": 91,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVCKW3ATU4UYD9Y",
+        "seq": 119,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZUNZ5069VMDD0AG",
+        "seq": 91,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZE4KXW8S3T9YY4P",
+        "seq": 91,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ0CXDZNP7MNH6ZF",
+        "seq": 110,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFKT1NC726CR4DV",
+        "seq": 119,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZTL56EVTPE6DFT9",
+        "seq": 108,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZR52EW2LWLUZ6LT",
+        "seq": 128,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZUPSHFAS8YC7PVW",
+        "seq": 115,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZNWY3JNFPUXGFJB",
+        "seq": 73,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ61XB8KG4H4EVL0",
+        "seq": 136,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9B4BZLSPBTWR9W",
+        "seq": 123,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZP9JAD0EG26VB3P",
+        "seq": 127,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZUPSHFAS8YC7PVW",
+        "seq": 137,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ20PG4T22YDHZ4E",
+        "seq": 88,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZS2SVMMSE2G3N2G",
+        "seq": 127,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ88W5WZ7CU7AARJ",
+        "seq": 147,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ8VVFYH1ANK7X5F",
+        "seq": 96,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZMT4MS4AZHB9ZS7",
+        "seq": 113,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZD79LVHY6EHZ5EM",
+        "seq": 126,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFF9NYV1K4H6LSS",
+        "seq": 131,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKRDUZA0PP7BUEX",
+        "seq": 144,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZAZ3R02ZYAHJC74",
+        "seq": 147,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZXCR5LM5787CRAX",
+        "seq": 141,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZX8XH9MNX5NCLW6",
+        "seq": 155,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCHYYYSC68A6LYT",
+        "seq": 125,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZSSR0CDVLXEV7MB",
+        "seq": 122,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ0L7RZSNV37XNCH",
+        "seq": 95,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ8VSW14J9SLSNS8",
+        "seq": 132,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZRX0N474U83A8KS",
+        "seq": 154,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ2ANMTS60F1YP5Z",
+        "seq": 129,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZFCWZMJ7PSXVYUJ",
+        "seq": 136,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZG55WXDFUF1Z9UB",
+        "seq": 150,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZC95ZJV3SFCGZSA",
+        "seq": 159,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ2BZ40XDY2V9L6H",
+        "seq": 158,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ70MCWMGM8US0KX",
+        "seq": 150,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSC524FC79DBCFX",
+        "seq": 131,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ3W8W5DYCDU2R2X",
+        "seq": 115,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5UXT5LK96J386C",
+        "seq": 126,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZMHP6ZG4F12CFEC",
+        "seq": 153,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ8SZDL8J4323U2P",
+        "seq": 134,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZSLLLSG6VUKUSBH",
+        "seq": 129,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ7XWWVHXMAX94ZB",
+        "seq": 133,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZL89MZS4N38XZFZ",
+        "seq": 114,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ987XR0XLZ29V8Y",
+        "seq": 135,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ293U0J0ZWN6SF6",
+        "seq": 149,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ3PMN09MFBUV1WL",
+        "seq": 137,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZV8K6Y5NPDA4VJR",
+        "seq": 165,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZUNZ5069VMDD0AG",
+        "seq": 147,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKYCJ18MB5RCRCN",
+        "seq": 114,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZCJRST1YVG08FX4",
+        "seq": 154,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ5UXT5LK96J386C",
+        "seq": 179,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZFF9NYV1K4H6LSS",
+        "seq": 154,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ0B5BLZZ5SRKGBW",
+        "seq": 157,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZKRDUZA0PP7BUEX",
+        "seq": 148,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ9F3FLT04AYVRGC",
+        "seq": 176,
+        "type": "ota"
+      },
+      {
+        "vin": "ZZZVDFYZD088NHJN5",
+        "seq": 153,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZU4ABYPKS2AZELY",
+        "seq": 167,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZL592FUMJ1BVE76",
+        "seq": 178,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZSSR0CDVLXEV7MB",
+        "seq": 161,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ9WTRL5UBU2AXT9",
+        "seq": 134,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ7G69P7KMAB58WZ",
+        "seq": 154,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ20PG4T22YDHZ4E",
+        "seq": 156,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZK18RE0Z57CG4D3",
+        "seq": 162,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGEN4YD9D7J0XY0",
+        "seq": 163,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ1SWJW0X61RR3BC",
+        "seq": 141,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZVW0KLA5C5CJVMD",
+        "seq": 179,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ61XB8KG4H4EVL0",
+        "seq": 165,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZ7AAR85FRFG35AK",
+        "seq": 158,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZD66L71X2XPBMVU",
+        "seq": 163,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBVXNG1KL6ZYGDM",
+        "seq": 155,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZ293U0J0ZWN6SF6",
+        "seq": 167,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGCAWL1TU779HG0",
+        "seq": 183,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZWVUD7YLM4AV01Y",
+        "seq": 138,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZBW966JBAJXX3ER",
+        "seq": 181,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZE4KXW8S3T9YY4P",
+        "seq": 166,
+        "type": "charging"
+      },
+      {
+        "vin": "ZZZV6W7D85X1FEXUJ",
+        "seq": 167,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZJ435NP4TV2EVKS",
+        "seq": 173,
+        "type": "dtc"
+      },
+      {
+        "vin": "ZZZ0CXDZNP7MNH6ZF",
+        "seq": 181,
+        "type": "battery"
+      },
+      {
+        "vin": "ZZZGR6943HW1ZZ47U",
+        "seq": 153,
+        "type": "dtc"
+      }
+    ]
+  },
+  "sha256": "a39c33be1d87d80175491b5cea324397e9f3538ab645e981a4e8c08d1354cac0"
+}

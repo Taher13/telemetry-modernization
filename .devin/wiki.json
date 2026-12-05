@@ -1,0 +1,63 @@
+{
+  "repo_notes": [
+    {
+      "content": "Fictional, synthetic demo of a vehicle telemetry pipeline migrating from Scala/Spark Structured Streaming (telemetry-spark/) to Rust (telemetry-rs/). Only ota-status is ported; battery-health, charging-sessions and dtc-enrichment are Scala-only. The Makefile is the single entry point; make demo-check JOB=<job> is the definition of a correct port. All VINs use the made-up WMI ZZZ; no real company is involved."
+    }
+  ],
+  "pages": [
+    {
+      "title": "Architecture and data flow",
+      "purpose": "How events flow from the vehicle.telemetry.raw topic through the four Spark jobs and the Rust port to the output topics, and how the replay harness, broker and CI fit around them.",
+      "page_notes": [
+        {
+          "content": "Cover: input schema (README), tools/gen_data.py -> data/recorded -> tools/load.py -> Redpanda (docker-compose.yml); the four jobs in telemetry-spark/src/main/scala/demo/telemetry/jobs and their output topics (tools/common.py JOBS); telemetry-rs/crates/telemetry-common and jobs/ota-status; tools/parity, tools/crash_test, tools/privacy, tools/demo_check. Include a mermaid diagram."
+        }
+      ]
+    },
+    {
+      "title": "Migration status",
+      "purpose": "Which jobs are ported, which remain Scala-only, and what each remaining port involves.",
+      "page_notes": [
+        {
+          "content": "ota-status: ported, stateless, evidence passing. battery-health (windowed aggregation + watermark), charging-sessions (dropDuplicates + flatMapGroupsWithState + geohash), dtc-enrichment (explode + broadcast lookup): Scala-only, make parity fails with 'Rust job not ported yet'. Status table lives in README.md; keep it in sync."
+        }
+      ]
+    },
+    {
+      "title": "Ordering and exactly-once semantics",
+      "purpose": "Event-time vs arrival order, Spark's global watermark, late/duplicate/out-of-order handling, and why the Rust ports use Kafka transactions.",
+      "page_notes": [
+        {
+          "content": "Spark watermark is global per query (max event time over all VINs/partitions minus 10 minutes) and advances only between micro-batches; events 2-30 minutes behind are deliberately absent from the recording because their fate depends on batch boundaries (README 'Known limitation'). Spark's Kafka sink is at-least-once; Rust uses read_committed + transactional producer + send_offsets_to_transaction (telemetry-rs/jobs/ota-status/src/pipeline.rs). Explain fencing via stable transactional.id and what read_uncommitted consumers see (docs/consumers.md)."
+        }
+      ]
+    },
+    {
+      "title": "Privacy field map",
+      "purpose": "Which personal-data fields each job reads and writes, how they are transformed, and how the privacy check enforces this.",
+      "page_notes": [
+        {
+          "content": "Source: telemetry-spark/privacy/*/privacy.yaml, telemetry-rs/jobs/*/privacy.yaml, tools/privacy/personal_fields.yaml. VIN -> vin_id = hex(HMAC-SHA256(VIN_HMAC_KEY, vin))[0:32] in Scala (VinPseudonymiser.scala) and Rust (vin.rs) with a shared test vector; lat/lon -> geohash5 in charging-sessions, never written raw. Note battery-health keeps raw VIN in Spark state. Render a table job x field x transformation."
+        }
+      ]
+    },
+    {
+      "title": "How to prove a port is correct",
+      "purpose": "The evidence a port needs and how to produce and read it: parity, crash test, privacy diff, EVIDENCE.md and CI.",
+      "page_notes": [
+        {
+          "content": "Explain make parity / crash-test / privacy / demo-check, the normalisation (sort by key + fields, multiset compare), the edge-case table, the 5 seeded kills with FAULT_PAUSE_BEFORE_COMMIT_MS, the privacy rules, and the CI flow in .github/workflows/ci.yml (detect -> evidence matrix -> required 'privacy' check). Link to .agents/skills/port-spark-job/SKILL.md."
+        }
+      ]
+    },
+    {
+      "title": "Rollout and shadow mode",
+      "purpose": "How a ported job is deployed beside Spark, compared, cut over and rolled back with the Helm chart.",
+      "page_notes": [
+        {
+          "content": "deploy/helm/telemetry-job: values-shadow.yaml writes <topic>.shadow with the comparator sidecar (read_committed, maxDiffRatio 0); cutover.enabled=false by default; rollback.enabled forces the shadow topic again. StatefulSet pod name = transactional.id. Cutover checklist: shadow comparison clean, all consumers in docs/consumers.md on read_committed, stop Spark, then cutover."
+        }
+      ]
+    }
+  ]
+}

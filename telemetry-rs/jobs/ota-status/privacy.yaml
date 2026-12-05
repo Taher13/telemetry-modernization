@@ -1,0 +1,15 @@
+# Privacy manifest for the Rust port of ota-status. Compared against
+# telemetry-spark/privacy/ota-status/privacy.yaml by `make privacy JOB=ota-status`.
+job: ota-status
+implementation: rust
+input_topics: [vehicle.telemetry.raw]
+output_topics: [ota.status.v1]
+fields_read: [vin, seq, event_ts, ingest_ts, type, campaign_id, status, sw_version]
+fields_written: [vin_id, seq, event_ts, ingest_ts, campaign_id, status, sw_version]
+transformations:
+  vin: hmac        # raw | hmac
+  location: none   # none | raw | geohash5
+retention_notes: >
+  Stateless; no local state. The raw VIN exists only in memory while one record is transformed.
+  Input progress lives in the consumer group's committed offsets (no personal data).
+  Output retention follows the ota.status.v1 topic config (30 days).

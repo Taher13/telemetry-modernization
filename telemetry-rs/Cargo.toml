@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = ["crates/telemetry-common", "jobs/*"]
+
+[workspace.package]
+edition = "2021"
+rust-version = "1.80"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+telemetry-common = { path = "crates/telemetry-common" }
+# cmake-build compiles the bundled librdkafka, so no system librdkafka is needed.
+rdkafka = { version = "0.36.2", features = ["cmake-build", "tokio"] }
+tokio = { version = "1.40", features = ["rt-multi-thread", "macros", "signal", "time", "sync"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+hmac = "0.12.1"
+sha2 = "0.10.8"
+hex = "0.4.3"
+anyhow = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1.10", features = ["v4"] }
+
+[profile.release]
+debug = 1

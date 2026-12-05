@@ -1,0 +1,17 @@
+code,system,severity
+P0A80,hv_battery,high
+P0A7F,hv_battery,high
+P0AFA,hv_battery,medium
+P0A1F,hv_battery,medium
+P0AA6,hv_isolation,critical
+P0C78,inverter,medium
+P1A10,inverter,low
+P0D27,charger,medium
+U0100,network,medium
+U0111,network,low
+U0293,network,low
+B1342,body,low
+B2AAA,body,low
+C0035,chassis,medium
+C0040,chassis,medium
+P0562,low_voltage,low

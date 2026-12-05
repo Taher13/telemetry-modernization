@@ -1,0 +1,11 @@
+# Headless service required by the StatefulSet (no ports are exposed).
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "telemetry-job.name" . }}
+  labels:
+    {{- include "telemetry-job.labels" . | nindent 4 }}
+spec:
+  clusterIP: None
+  selector:
+    app.kubernetes.io/name: {{ include "telemetry-job.name" . }}

@@ -1,0 +1,47 @@
+# Defaults are the SAFE state: the Rust job writes only to the shadow topic; Spark stays the primary writer.
+job: ota-status
+image:
+  repository: registry.example.invalid/telemetry-rs
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+replicas: 1
+
+kafka:
+  bootstrap: kafka.telemetry.svc:9092
+  inputTopic: vehicle.telemetry.raw
+  outputTopic: ota.status.v1        # the topic Spark writes today
+  shadowSuffix: .shadow
+
+# Shadow mode: the Rust job writes <outputTopic><shadowSuffix> while Spark keeps writing <outputTopic>.
+shadow:
+  enabled: true
+
+# Cutover: the Rust job takes over <outputTopic>. Spark must be stopped first (two writers = duplicates).
+# The Rust consumer group is the same in shadow and primary mode, so after cutover it continues from the
+# shadow's position; records Spark wrote after that position (between Spark stop and the switch) are written
+# again. Rollback: before restarting Spark, move its checkpoint offsets to the Rust group's committed offsets,
+# otherwise Spark re-emits what Rust already wrote.
+cutover:
+  enabled: false
+
+# Rollback: forces the Rust job back to the shadow topic even if cutover.enabled is true, so Spark can be
+# restarted as the primary writer without a redeploy of anything else.
+rollback:
+  enabled: false
+
+comparator:
+  enabled: false
+  image:
+    repository: registry.example.invalid/telemetry-comparator
+    tag: "0.1.0"
+  windowMinutes: 15
+  maxDiffRatio: 0.0                  # any difference fails the shadow comparison
+  reportTopic: telemetry.shadow.compare.v1
+
+vinHmacKey:
+  secretName: telemetry-vin-hmac     # created by the platform from the secret store
+  secretKey: VIN_HMAC_KEY
+
+resources:
+  requests: {cpu: 100m, memory: 128Mi}
+  limits: {memory: 256Mi}

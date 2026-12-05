@@ -1,0 +1,13 @@
+job: charging-sessions
+implementation: scala
+input_topics: [vehicle.telemetry.raw]
+output_topics: [charging.sessions.v1]
+fields_read: [vin, seq, event_ts, type, state, kwh, lat, lon]
+fields_written: [vin_id, session_start_ts, start_seq, session_end_ts, end_seq, kwh_delivered, geohash5, event_count, end_reason]
+transformations:
+  vin: hmac
+  location: geohash5
+retention_notes: >
+  Raw lat/lon are coarsened to a 5-character geohash before any state is kept and are never written.
+  The de-duplication state holds (raw vin, seq, event_time) for 10 minutes of event time; session state
+  is keyed by vin_id and lives until stop or the 30-minute timeout. Output retention 30 days.

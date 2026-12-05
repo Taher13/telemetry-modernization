@@ -1,0 +1,20 @@
+[package]
+name = "telemetry-common"
+version = "0.1.0"
+description = "Shared building blocks for the Rust telemetry jobs: config, Kafka setup, VIN pseudonymisation, models, shutdown."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+rdkafka.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+hmac.workspace = true
+sha2.workspace = true
+hex.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
