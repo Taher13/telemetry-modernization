@@ -102,7 +102,7 @@ pub async fn run(cfg: &JobConfig, mut shutdown: Shutdown) -> Result<RunStats> {
     // Replay mode: remember where the input ends now, stop once it is all processed and committed.
     let drain_target = cfg.until_drained.then(|| to_btree(&partitions));
     let mut next_offset = start_offsets(&consumer, &cfg.input_topic, partitions.keys().copied())?;
-    let mut feeder = Feeder::new(&next_offset);
+    let mut feeder = Feeder::new(&cfg.input_topic, &next_offset);
     info!(job = %cfg.job_name, input = %cfg.input_topic, output = %cfg.output_topic,
           state_topic = %settings.state_topic, transactional_id = %cfg.transactional_id,
           until_drained = cfg.until_drained, max_offsets_per_trigger = settings.max_offsets_per_trigger,
@@ -324,14 +324,16 @@ enum Feed {
 /// micro-batch's end offset. Messages fetched ahead (librdkafka fetches whole chunks per partition) wait in
 /// a per-partition buffer; they are not committed until processed.
 struct Feeder {
+    topic: String,
     buffers: HashMap<i32, VecDeque<OwnedMessage>>,
     /// Next offset expected from the consumer per partition; anything older is a stale re-delivery.
     expected: HashMap<i32, i64>,
 }
 
 impl Feeder {
-    fn new(next_offset: &BTreeMap<i32, i64>) -> Self {
+    fn new(topic: &str, next_offset: &BTreeMap<i32, i64>) -> Self {
         Self {
+            topic: topic.to_string(),
             buffers: HashMap::new(),
             expected: next_offset.iter().map(|(&p, &o)| (p, o)).collect(),
         }
@@ -346,7 +348,7 @@ impl Feeder {
         shutdown: &mut Shutdown,
     ) -> Feed {
         loop {
-            let mut pending = false;
+            let mut pending = Vec::new();
             for (&p, &end) in ends {
                 let next = next_offset.get(&p).copied().unwrap_or(0);
                 if next >= end {
@@ -366,16 +368,44 @@ impl Feeder {
                     Some(_) => {
                         next_offset.insert(p, end);
                     }
-                    None => pending = true,
+                    None => pending.push((p, end)),
                 }
             }
-            if !pending {
+            if pending.is_empty() {
                 return Feed::BatchComplete;
+            }
+            if self.skip_invisible_offsets(consumer, &pending, next_offset) {
+                continue;
             }
             if !self.receive(consumer, deadline, shutdown).await {
                 return Feed::Idle;
             }
         }
+    }
+
+    /// A partition whose remaining offsets up to the batch end hold no visible record (transaction markers,
+    /// aborted records under read_committed) never delivers another message: once the consumer's position is
+    /// past the batch end with nothing buffered, the partition is done. Returns true if any partition was.
+    fn skip_invisible_offsets(
+        &self,
+        consumer: &StreamConsumer,
+        pending: &[(i32, i64)],
+        next_offset: &mut BTreeMap<i32, i64>,
+    ) -> bool {
+        let Ok(positions) = consumer.position() else {
+            return false;
+        };
+        let mut skipped = false;
+        for &(p, end) in pending {
+            let at = positions
+                .find_partition(&self.topic, p)
+                .and_then(|e| e.offset().to_raw());
+            if at.is_some_and(|o| o >= end) {
+                next_offset.insert(p, end);
+                skipped = true;
+            }
+        }
+        skipped
     }
 
     async fn wait(

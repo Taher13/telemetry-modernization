@@ -8,7 +8,7 @@ use rdkafka::admin::{AdminClient, AdminOptions, NewTopic, TopicReplication};
 use rdkafka::client::DefaultClientContext;
 use rdkafka::config::ClientConfig;
 use rdkafka::consumer::{BaseConsumer, Consumer};
-use rdkafka::producer::{FutureProducer, FutureRecord};
+use rdkafka::producer::{FutureProducer, FutureRecord, Producer};
 use rdkafka::Message;
 use telemetry_common::config::JobConfig;
 use telemetry_common::shutdown::Shutdown;
@@ -189,9 +189,37 @@ async fn windows_are_emitted_once_with_spark_watermark_semantics_and_state_survi
     assert_eq!(read_committed(&output, 3).len(), 3);
 }
 
+/// Produce `events` in transactions of `per_txn` records: every transaction leaves a commit marker in the log.
+async fn produce_transactional(topic: &str, events: &[String], per_txn: usize) {
+    let p: FutureProducer = ClientConfig::new()
+        .set("bootstrap.servers", bootstrap())
+        .set(
+            "transactional.id",
+            format!("it-input-{}", uuid::Uuid::new_v4()),
+        )
+        .create()
+        .unwrap();
+    p.init_transactions(Duration::from_secs(10)).unwrap();
+    for chunk in events.chunks(per_txn) {
+        p.begin_transaction().unwrap();
+        for e in chunk {
+            let vin: serde_json::Value = serde_json::from_str(e).unwrap();
+            let key = vin["vin"].as_str().unwrap().to_string();
+            p.send(
+                FutureRecord::to(topic).key(&key).payload(e),
+                Duration::from_secs(10),
+            )
+            .await
+            .unwrap();
+        }
+        p.commit_transaction(Duration::from_secs(10)).unwrap();
+    }
+}
+
 async fn run_case(
     events: &[String],
     batch_max_messages: usize,
+    transactional_input: bool,
 ) -> Vec<(String, serde_json::Value)> {
     let run = uuid::Uuid::new_v4();
     let input = format!("it.raw.{run}");
@@ -199,7 +227,11 @@ async fn run_case(
     let group = format!("it-battery-{run}");
     create_topics(&[&input], 1).await;
     create_topics(&[&output], 1).await;
-    produce(&input, events).await;
+    if transactional_input {
+        produce_transactional(&input, events, 2).await;
+    } else {
+        produce(&input, events).await;
+    }
     std::env::set_var("MAX_OFFSETS_PER_TRIGGER", "2");
     let mut cfg = config(&input, &output, &group);
     cfg.batch_max_messages = batch_max_messages;
@@ -229,7 +261,24 @@ async fn windows_closed_by_the_last_micro_batch_are_emitted_when_a_transaction_e
         ota(T0 + 2 * MIN),
         ota(T0 + 2 * MIN),
     ];
-    let out = run_case(&events, 2).await;
+    let out = run_case(&events, 2, false).await;
     assert_eq!(out.len(), 1, "{out:?}");
     assert_eq!(out[0].1["event_count"], 2);
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[ignore = "needs a Kafka broker: make up && make rust-it"]
+async fn transaction_markers_in_the_input_do_not_stall_micro_batches() {
+    // Input written in transactions of 2: a commit marker follows every second record, so the end offset of
+    // a micro-batch (and of the replay) can be a marker the consumer never delivers.
+    let a = "ZZZ1A2B3C4D5E6F70";
+    let events = vec![
+        battery(a, 1, T0),
+        battery(a, 2, T0 + MIN),
+        battery(a, 3, T0 + 2 * MIN),
+        SENTINEL.to_string(),
+    ];
+    let out = run_case(&events, 1000, true).await;
+    assert_eq!(out.len(), 1, "{out:?}");
+    assert_eq!(out[0].1["event_count"], 3);
 }
