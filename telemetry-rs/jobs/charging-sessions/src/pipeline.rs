@@ -158,7 +158,7 @@ pub async fn run_with(
             }
             Vec::new()
         } else {
-            match collect(&consumer, cfg, &plan, &mut buffered, &mut shutdown).await {
+            match collect(&consumer, cfg, &plan, &mut buffered, &mut shutdown).await? {
                 Some(b) => b,
                 None => break, // shutdown: nothing committed for this batch, re-read on restart
             }
@@ -248,14 +248,15 @@ pub fn rate_limit(limit: i64, from: &HashMap<i32, i64>, until: &HashMap<i32, i64
 }
 
 /// Read exactly the planned offset ranges. Messages fetched beyond the plan are kept for later batches.
-/// `None` if shutdown was requested first.
+/// `None` if shutdown was requested first. Fails if the consumer group gave a planned partition to another
+/// instance: the global watermark and the single state changelog need ONE instance owning every partition.
 async fn collect(
     consumer: &StreamConsumer,
     cfg: &JobConfig,
     plan: &Plan,
     buffered: &mut HashMap<i32, VecDeque<OwnedMessage>>,
     shutdown: &mut Shutdown,
-) -> Option<Vec<OwnedMessage>> {
+) -> Result<Option<Vec<OwnedMessage>>> {
     let mut next: HashMap<i32, i64> = plan.iter().map(|(&p, &(from, _))| (p, from)).collect();
     let mut batch = Vec::new();
     let take = |m: OwnedMessage,
@@ -296,11 +297,25 @@ async fn collect(
         }
         tokio::select! {
             biased;
-            _ = shutdown.requested() => return None,
+            _ = shutdown.requested() => return Ok(None),
             received = tokio::time::timeout(cfg.batch_max_wait, consumer.recv()) => match received {
                 Ok(Ok(msg)) => take(msg.detach(), &mut next, &mut batch, buffered),
                 Ok(Err(e)) => warn!(error = %e, "consumer error"),
                 Err(_elapsed) => {
+                    let assigned = consumer.assignment().context("consumer assignment")?;
+                    if assigned.count() > 0 {
+                        if let Some(p) = pending
+                            .iter()
+                            .find(|&&p| assigned.find_partition(&cfg.input_topic, p).is_none())
+                        {
+                            bail!(
+                                "partition {p} of {} is assigned to another consumer in group {}; \
+                                 this stateful job must run as a single instance (replicas: 1)",
+                                cfg.input_topic,
+                                cfg.group_id
+                            );
+                        }
+                    }
                     // Offsets without a deliverable message (transaction markers, aborted records): the
                     // consumer position moves past them without returning anything.
                     if let Ok(positions) = consumer.position() {
@@ -323,7 +338,7 @@ async fn collect(
         }
     }
     batch.sort_by_key(|m| (m.partition(), m.offset()));
-    Some(batch)
+    Ok(Some(batch))
 }
 
 /// Keep a message for a later batch, in offset order (a re-fetch after a rebalance replaces what it repeats).
