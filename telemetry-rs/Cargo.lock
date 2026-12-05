@@ -88,6 +88,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "dtc-enrichment"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "rdkafka",
+ "serde",
+ "serde_json",
+ "telemetry-common",
+ "tokio",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
 name = "equivalent"
 version = "1.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"

@@ -1,0 +1,15 @@
+# Privacy manifest for the Rust port of dtc-enrichment. Compared against
+# telemetry-spark/privacy/dtc-enrichment/privacy.yaml by `make privacy JOB=dtc-enrichment`.
+job: dtc-enrichment
+implementation: rust
+input_topics: [vehicle.telemetry.raw]
+output_topics: [dtc.events.v1]
+fields_read: [vin, seq, event_ts, ingest_ts, type, codes]
+fields_written: [vin_id, seq, event_ts, ingest_ts, code, system, severity]
+transformations:
+  vin: hmac        # raw | hmac
+  location: none   # none | raw | geohash5
+retention_notes: >
+  Stateless; the lookup table is static reference data compiled into the binary. The raw VIN exists only
+  in memory while one record is transformed. Input progress lives in the consumer group's committed
+  offsets (no personal data). Output retention 2 years (warranty claims).
