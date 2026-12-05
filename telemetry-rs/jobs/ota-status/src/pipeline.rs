@@ -84,7 +84,15 @@ pub async fn run(cfg: &JobConfig, mut shutdown: Shutdown) -> Result<RunStats> {
             break;
         }
 
-        let batch = next_batch(&consumer, cfg, &mut shutdown).await;
+        let mut batch = next_batch(&consumer, cfg, &mut shutdown).await;
+        if let Some(target) = &drain_target {
+            // Replay is bounded by the end offsets seen at startup; newer records are left uncommitted.
+            batch.retain(|m| {
+                target
+                    .get(&m.partition())
+                    .is_some_and(|&end| m.offset() < end)
+            });
+        }
         if batch.is_empty() {
             if let Some(target) = &drain_target {
                 committed =
@@ -189,6 +197,17 @@ async fn commit_batch(
     for (&partition, &offset) in next_offsets {
         tpl.add_partition_offset(&cfg.input_topic, partition, Offset::Offset(offset))?;
     }
+    // A rebalance during the batch may have handed some of its partitions to another instance, which will
+    // re-process them from the committed offset: abort instead of committing them too.
+    let assigned = consumer.assignment()?;
+    if next_offsets
+        .keys()
+        .any(|&p| assigned.find_partition(&cfg.input_topic, p).is_none())
+    {
+        return Err(KafkaError::ConsumerCommit(
+            rdkafka::types::RDKafkaErrorCode::IllegalGeneration,
+        ));
+    }
     let group = consumer.group_metadata().ok_or(KafkaError::Canceled)?;
     blocking(|| producer.send_offsets_to_transaction(&tpl, &group, CLIENT_TIMEOUT))?;
 
@@ -250,8 +269,17 @@ fn rewind(consumer: &StreamConsumer, batch: &[OwnedMessage]) -> Result<()> {
     }
     for ((topic, partition), offset) in first {
         if let Err(e) = consumer.seek(topic, partition, Offset::Offset(offset), CLIENT_TIMEOUT) {
+            let still_owned = consumer
+                .assignment()
+                .map(|a| a.find_partition(topic, partition).is_some())
+                .unwrap_or(true);
+            if still_owned {
+                // Continuing would commit past the aborted batch and lose it.
+                return Err(e)
+                    .with_context(|| format!("seek {topic}/{partition} to {offset} after abort"));
+            }
             // Not assigned any more (rebalance): the new owner resumes from the committed offset.
-            warn!(topic, partition, offset, error = %e, "seek after abort failed");
+            warn!(topic, partition, offset, error = %e, "seek after abort failed, partition revoked");
         }
     }
     Ok(())
