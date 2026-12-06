@@ -135,6 +135,7 @@ def main() -> int:
         "they do not count here.", "",
         f"Logs: `.run/{job.name}/crash-{run_id}/`. Total time {time.time() - t0:.0f} s.", "",
     ]
+    job.report_dir.mkdir(parents=True, exist_ok=True)
     report.write_text("\n".join(lines))
     write_result(job, "crash_test", {"check": "crash_test", "passed": passed, "kills": kills, "duplicates": n_dup,
                                      "missing": n_missing, "clean_records": len(clean),
