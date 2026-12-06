@@ -25,3 +25,20 @@ services:
       interval: 2s
       timeout: 5s
       retries: 60
+
+  # Optional Kafka web UI for demos and proof recordings: `docker compose --profile ui up -d`, then
+  # http://127.0.0.1:8080. Not started by `make up` or the harness. See docs/recording.md.
+  kafka-ui:
+    profiles: ["ui"]
+    image: ${KAFKA_UI_IMAGE:-ghcr.io/kafbat/kafka-ui:v1.4.2}
+    container_name: telemetry-kafka-ui
+    depends_on:
+      redpanda:
+        condition: service_healthy
+    environment:
+      KAFKA_CLUSTERS_0_NAME: telemetry-local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: redpanda:9092
+      DYNAMIC_CONFIG_ENABLED: "false"
+    ports:
+      - "127.0.0.1:8080:8080"  # local machine only
+    restart: unless-stopped

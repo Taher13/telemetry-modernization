@@ -40,6 +40,10 @@ do not invent a new one.
 6. Unit tests for every edge case below, plus an ignored integration test like `tests/integration.rs`.
 7. Run `make rust-lint rust-test` then `make demo-check JOB=<job>`. Iterate on the Rust code until all three
    checks pass. Do not commit `reports/`; CI regenerates them.
+8. **Proof recording.** After `make demo-check JOB=<job>` passes, record the five-step proof described in
+   [`docs/recording.md`](../../../docs/recording.md), using this job's name and output topic, and attach the video to
+   the PR. Record again after any later code change. If the recording fails, say so on the PR and say why.
+   Never block the port on it, and never edit outputs or re-stage a step for the video.
 
 ## Spark to Rust mapping
 
@@ -76,6 +80,7 @@ do not invent a new one.
 - `PARITY_REPORT.md`: 0 differences against Spark;
 - `CRASH_TEST.md`: 5 kills with open transactions, 0 duplicates, 0 missing;
 - `PRIVACY_DIFF.md`: no new personal field, no transformation change, no raw VIN or precise coordinate.
+- Proof recording (step 8) attached to the PR, or a note on the PR explaining why it could not be made.
 
 ## PR description template
 
