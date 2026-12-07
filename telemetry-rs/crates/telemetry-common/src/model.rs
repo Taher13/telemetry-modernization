@@ -24,8 +24,8 @@ pub struct RawEvent {
     pub kwh: Option<f64>,
     pub lat: Option<f64>,
     pub lon: Option<f64>,
-    // dtc
-    pub codes: Option<Vec<String>>,
+    // dtc: ArrayType(StringType) in Spark, whose elements are nullable
+    pub codes: Option<Vec<Option<String>>>,
     // ota
     pub campaign_id: Option<String>,
     pub status: Option<String>,
