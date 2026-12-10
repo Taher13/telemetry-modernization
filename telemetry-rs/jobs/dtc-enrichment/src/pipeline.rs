@@ -18,7 +18,7 @@
 //! Spark comparison: Spark's Kafka sink is at-least-once (a retried micro-batch re-sends records), so this
 //! is a guarantee the Rust port adds, verified by `make crash-test`, not something parity can check.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::time::Duration;
 
 use anyhow::{bail, Context, Result};
@@ -84,7 +84,7 @@ pub async fn run(cfg: &JobConfig, mut shutdown: Shutdown) -> Result<RunStats> {
             break;
         }
 
-        let mut batch = next_batch(&consumer, cfg, &mut shutdown).await;
+        let mut batch = dedup_batch(next_batch(&consumer, cfg, &mut shutdown).await);
         if let Some(target) = &drain_target {
             // Replay is bounded by the end offsets seen at startup; newer records are left uncommitted.
             batch.retain(|m| {
@@ -251,6 +251,16 @@ async fn next_batch(
     batch
 }
 
+/// Drop duplicate `(partition, offset)` entries if a rebalance revoked and re-assigned a partition
+/// mid-batch before offsets were committed.
+fn dedup_batch(batch: Vec<OwnedMessage>) -> Vec<OwnedMessage> {
+    let mut seen = HashSet::with_capacity(batch.len());
+    batch
+        .into_iter()
+        .filter(|m| seen.insert((m.partition(), m.offset())))
+        .collect()
+}
+
 /// Offset to commit per partition: last consumed offset + 1.
 fn next_offsets(batch: &[OwnedMessage]) -> HashMap<i32, i64> {
     let mut next = HashMap::new();
@@ -316,6 +326,17 @@ mod tests {
             offset,
             None::<OwnedHeaders>,
         )
+    }
+
+    #[test]
+    fn dedup_batch_drops_replayed_offsets_from_mid_batch_rebalance() {
+        let batch = vec![msg(0, 5), msg(1, 9), msg(0, 5), msg(0, 6)];
+        let deduped = dedup_batch(batch);
+        let coords: Vec<(i32, i64)> = deduped
+            .iter()
+            .map(|m| (m.partition(), m.offset()))
+            .collect();
+        assert_eq!(coords, vec![(0, 5), (1, 9), (0, 6)]);
     }
 
     #[test]
