@@ -59,7 +59,7 @@ pub async fn run(cfg: &JobConfig, mut shutdown: Shutdown) -> Result<RunStats> {
 
     // Replay mode: remember where the input ends now, stop once it is all committed.
     let drain_target = if cfg.until_drained {
-        Some(kafka::end_offsets(&consumer, &cfg.input_topic)?)
+        Some(drain_targets(&consumer, &cfg.input_topic)?)
     } else {
         None
     };
@@ -90,7 +90,7 @@ pub async fn run(cfg: &JobConfig, mut shutdown: Shutdown) -> Result<RunStats> {
             batch.retain(|m| {
                 target
                     .get(&m.partition())
-                    .is_some_and(|&end| m.offset() < end)
+                    .is_some_and(|&(_, end)| m.offset() < end)
             });
         }
         if batch.is_empty() {
@@ -296,10 +296,22 @@ fn rewind(consumer: &StreamConsumer, batch: &[OwnedMessage]) -> Result<()> {
     Ok(())
 }
 
-fn is_drained(target: &HashMap<i32, i64>, committed: &HashMap<i32, i64>) -> bool {
+/// `(low, high)` watermarks per partition at startup for `until-drained` replay.
+fn drain_targets(consumer: &StreamConsumer, topic: &str) -> Result<HashMap<i32, (i64, i64)>> {
+    let ends = kafka::end_offsets(consumer, topic)?;
+    let mut targets = HashMap::with_capacity(ends.len());
+    for (partition, end) in ends {
+        let (lo, _) = blocking(|| consumer.fetch_watermarks(topic, partition, CLIENT_TIMEOUT))
+            .with_context(|| format!("fetch_watermarks {topic}/{partition}"))?;
+        targets.insert(partition, (lo, end));
+    }
+    Ok(targets)
+}
+
+fn is_drained(target: &HashMap<i32, (i64, i64)>, committed: &HashMap<i32, i64>) -> bool {
     target
         .iter()
-        .all(|(p, &end)| end == 0 || committed.get(p).is_some_and(|&c| c >= end))
+        .all(|(p, &(lo, end))| lo >= end || committed.get(p).is_some_and(|&c| c >= end))
 }
 
 fn is_fatal(e: &KafkaError) -> bool {
@@ -347,7 +359,7 @@ mod tests {
 
     #[test]
     fn drained_only_when_every_non_empty_partition_is_committed() {
-        let target = HashMap::from([(0, 10), (1, 0), (2, 5)]);
+        let target = HashMap::from([(0, (0, 10)), (1, (0, 0)), (2, (0, 5)), (3, (42, 42))]);
         assert!(!is_drained(&target, &HashMap::from([(0, 10)])));
         assert!(!is_drained(&target, &HashMap::from([(0, 10), (2, 4)])));
         assert!(is_drained(&target, &HashMap::from([(0, 10), (2, 5)])));
